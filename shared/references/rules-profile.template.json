@@ -1,0 +1,289 @@
+{
+ "_note": "Template. Every rule starts UNVERIFIED / NOT_ANALYSED with value null. Fill only what an official source states; never guess. List rules: an empty list means NOT ANALYSED, never 'the firm has no such rule'. Record the entries, or one placeholder entry: {\"id\": \"none\", \"status\": \"NOT_APPLICABLE\", \"source_ids\": [...]} when the firm states it has none, or {\"id\": \"none\", \"status\": \"UNVERIFIED\", \"unverified_reason\": \"NOT_FOUND\"} when the official sources say nothing. Value shapes: rules-schema.md and example-profile.synthetic.json.",
+ "schema_version": "1.0",
+ "profile_id": "",
+ "profile_version": 1,
+ "supersedes_profile_version": null,
+ "prop_firm": "",
+ "challenge_type": "",
+ "phase": "",
+ "account_variant": null,
+ "platform": null,
+ "account_id": "",
+ "sharptrader_sessions": [],
+ "account_currency": "USD",
+ "challenge_started_at": null,
+ "rules_verified_at": null,
+ "next_rule_review_due": null,
+ "official_sources": [],
+ "instrument_currency_map": {},
+ "starting_balance": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "profit_target": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "daily_loss_limit": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "daily_loss_method": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "daily_reset_time": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "daily_reset_timezone": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "maximum_loss_limit": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "drawdown_type": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "maximum_loss_method": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "floating_pnl_treatment": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "minimum_trading_days": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "maximum_evaluation_duration": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "evaluation_deadline": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "maximum_position_size": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "maximum_leverage": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "maximum_risk_per_trade": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "maximum_open_positions": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "stop_loss_requirement": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "minimum_holding_time": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "weekend_holding_allowed": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "overnight_holding_allowed": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "instrument_restrictions": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "expert_advisor_rules": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "arbitrage_latency_rules": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "copy_trading_rules": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "hedging_rules": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "inactivity_rule": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "payout_rules": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "funded_account_differences": {
+  "value": null,
+  "status": "UNVERIFIED",
+  "unverified_reason": "NOT_ANALYSED",
+  "source_ids": [],
+  "source_locator": null,
+  "verified_at": null,
+  "note": null
+ },
+ "news_trading_rules": [],
+ "mandatory_close_times": [],
+ "trading_session_restrictions": [],
+ "restricted_strategies": [],
+ "consistency_rules": [],
+ "other_rules": [],
+ "unverified_items": [],
+ "change_log": []
+}

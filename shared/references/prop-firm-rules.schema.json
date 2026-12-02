@@ -1,0 +1,1886 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:sharptrader:prop-firm-rules-profile:1.0",
+ "title": "SharpTrader Prop Firm Challenge Manager - rules profile",
+ "description": "One verified rule set for ONE prop firm challenge account and phase. Unknown values stay null; every rule carries its status, sources and verification date.",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "profile_id",
+  "prop_firm",
+  "challenge_type",
+  "phase",
+  "account_currency",
+  "official_sources",
+  "starting_balance",
+  "profit_target",
+  "daily_loss_limit",
+  "daily_loss_method",
+  "daily_reset_time",
+  "daily_reset_timezone",
+  "maximum_loss_limit",
+  "drawdown_type",
+  "maximum_loss_method",
+  "floating_pnl_treatment",
+  "minimum_trading_days",
+  "maximum_evaluation_duration",
+  "evaluation_deadline",
+  "maximum_position_size",
+  "maximum_leverage",
+  "maximum_risk_per_trade",
+  "maximum_open_positions",
+  "stop_loss_requirement",
+  "minimum_holding_time",
+  "weekend_holding_allowed",
+  "overnight_holding_allowed",
+  "instrument_restrictions",
+  "expert_advisor_rules",
+  "arbitrage_latency_rules",
+  "copy_trading_rules",
+  "hedging_rules",
+  "inactivity_rule",
+  "payout_rules",
+  "funded_account_differences",
+  "news_trading_rules",
+  "mandatory_close_times",
+  "trading_session_restrictions",
+  "restricted_strategies",
+  "consistency_rules",
+  "other_rules"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string"
+  },
+  "profile_id": {
+   "type": "string"
+  },
+  "profile_version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "supersedes_profile_version": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "prop_firm": {
+   "type": "string"
+  },
+  "challenge_type": {
+   "type": "string"
+  },
+  "phase": {
+   "type": "string",
+   "description": "evaluation_1, evaluation_2, funded, instant, ... as the firm names it."
+  },
+  "account_variant": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "platform": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "account_id": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Masked identifier only (last four characters). Never the full account number."
+  },
+  "sharptrader_sessions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "SharpTrader session names that trade this account (list_sessions)."
+  },
+  "account_currency": {
+   "type": "string"
+  },
+  "challenge_started_at": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "rules_verified_at": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "next_rule_review_due": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "instrument_currency_map": {
+   "type": "object",
+   "description": "Symbols whose name does not contain the currency that moves them, e.g. {\"US30\": [\"USD\"]}."
+  },
+  "official_sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "url",
+     "retrieved_at"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "title": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "type": {
+      "enum": [
+       "rules_page",
+       "faq",
+       "terms",
+       "agreement",
+       "help_article",
+       "dashboard",
+       "support_reply",
+       null
+      ]
+     },
+     "document_version": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "published_or_updated": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "retrieved_at": {
+      "type": "string"
+     },
+     "content_sha256": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "official": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "unverified_items": {
+   "type": "array"
+  },
+  "change_log": {
+   "type": "array"
+  },
+  "starting_balance": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "description": "Initial account balance in account_currency."
+  },
+  "profit_target": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "required": [
+          "amount",
+          "unit"
+         ],
+         "properties": {
+          "amount": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "unit": {
+           "enum": [
+            "percent",
+            "currency"
+           ]
+          },
+          "percent_of": {
+           "enum": [
+            "starting_balance",
+            null
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "description": "amount + unit (percent of starting_balance, or currency). Optional requires_positions_closed."
+  },
+  "daily_loss_limit": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "required": [
+          "amount",
+          "unit"
+         ],
+         "properties": {
+          "amount": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "unit": {
+           "enum": [
+            "percent",
+            "currency"
+           ]
+          },
+          "percent_of": {
+           "enum": [
+            "starting_balance",
+            "day_start_balance",
+            "day_start_equity",
+            "day_start_higher_of_balance_equity",
+            null
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "description": "Size of the daily loss allowance. percent_of says what the percentage is taken of."
+  },
+  "daily_loss_method": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "required": [
+          "reference",
+          "measured_on"
+         ],
+         "properties": {
+          "reference": {
+           "enum": [
+            "day_start_balance",
+            "day_start_equity",
+            "day_start_higher_of_balance_equity",
+            "starting_balance"
+           ]
+          },
+          "measured_on": {
+           "enum": [
+            "equity",
+            "balance"
+           ]
+          },
+          "breach_when": {
+           "enum": [
+            "at_or_below",
+            "below"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "description": "How the firm calculates the daily loss: floor = reference - limit; breached when measured_on reaches the floor."
+  },
+  "daily_reset_time": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "description": "Local time of the daily reset, 24h HH:MM, in daily_reset_timezone."
+  },
+  "daily_reset_timezone": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "description": "IANA zone (Europe/Prague, America/New_York) or fixed offset written UTC+02:00."
+  },
+  "maximum_loss_limit": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "required": [
+          "amount",
+          "unit"
+         ],
+         "properties": {
+          "amount": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "unit": {
+           "enum": [
+            "percent",
+            "currency"
+           ]
+          },
+          "percent_of": {
+           "enum": [
+            "starting_balance",
+            null
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "description": "Size of the overall loss allowance."
+  },
+  "drawdown_type": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "enum": [
+          "static",
+          "trailing_intraday_equity",
+          "trailing_eod_balance",
+          "trailing_eod_equity",
+          "trailing_closed_balance"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "maximum_loss_method": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "required": [
+          "measured_on"
+         ],
+         "properties": {
+          "measured_on": {
+           "enum": [
+            "equity",
+            "balance"
+           ]
+          },
+          "breach_when": {
+           "enum": [
+            "at_or_below",
+            "below"
+           ]
+          },
+          "trailing_lock": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "properties": {
+            "type": {
+             "enum": [
+              "none",
+              "at_starting_balance",
+              "at_starting_balance_plus"
+             ]
+            },
+            "offset_amount": {
+             "type": [
+              "number",
+              "null"
+             ]
+            },
+            "offset_unit": {
+             "enum": [
+              "currency",
+              "percent",
+              null
+             ]
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "floating_pnl_treatment": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "daily_loss": {
+           "enum": [
+            "included",
+            "excluded",
+            null
+           ]
+          },
+          "max_loss": {
+           "enum": [
+            "included",
+            "excluded",
+            null
+           ]
+          },
+          "profit_target": {
+           "enum": [
+            "closed_only",
+            "equity",
+            null
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "minimum_trading_days": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "definition": {
+           "enum": [
+            "day_with_trade_opened",
+            "day_with_trade_closed",
+            "day_with_any_trade_activity",
+            "profitable_day_min_percent",
+            null
+           ]
+          },
+          "min_profit_percent": {
+           "type": [
+            "number",
+            "null"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "maximum_evaluation_duration": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "days": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "unlimited": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "counted_from": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "evaluation_deadline": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "description": "ISO-8601 instant with UTC offset."
+  },
+  "maximum_position_size": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "max_lots_per_order": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "max_total_lots": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "per_symbol": {
+           "type": [
+            "object",
+            "null"
+           ]
+          },
+          "note": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "maximum_leverage": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "default": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "by_asset_class": {
+           "type": [
+            "object",
+            "null"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "maximum_risk_per_trade": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "required": [
+          "amount",
+          "unit"
+         ],
+         "properties": {
+          "amount": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "unit": {
+           "enum": [
+            "percent",
+            "currency"
+           ]
+          },
+          "percent_of": {
+           "enum": [
+            "starting_balance",
+            "current_balance",
+            "current_equity",
+            null
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "maximum_open_positions": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "max_positions": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "max_orders_per_day": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "max_pending_orders": {
+           "type": [
+            "number",
+            "null"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "stop_loss_requirement": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "required": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "must_be_at_broker": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "max_seconds_after_entry": {
+           "type": [
+            "number",
+            "null"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "minimum_holding_time": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "seconds": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "applies": {
+           "enum": [
+            "every_trade",
+            "share_of_trades",
+            null
+           ]
+          },
+          "max_share_percent": {
+           "type": [
+            "number",
+            "null"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "weekend_holding_allowed": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "required": [
+          "allowed"
+         ],
+         "properties": {
+          "allowed": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "close_deadline": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "properties": {
+            "weekday": {
+             "enum": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT",
+              "SUN"
+             ]
+            },
+            "weekdays": {
+             "type": "array",
+             "items": {
+              "enum": [
+               "MON",
+               "TUE",
+               "WED",
+               "THU",
+               "FRI",
+               "SAT",
+               "SUN"
+              ]
+             }
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$"
+            },
+            "timezone": {
+             "type": "string"
+            }
+           }
+          },
+          "applies_to": {},
+          "exceptions": {
+           "type": "array"
+          },
+          "pending_orders_must_be_cancelled": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "reopen_after": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "properties": {
+            "weekday": {
+             "enum": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT",
+              "SUN"
+             ]
+            },
+            "weekdays": {
+             "type": "array",
+             "items": {
+              "enum": [
+               "MON",
+               "TUE",
+               "WED",
+               "THU",
+               "FRI",
+               "SAT",
+               "SUN"
+              ]
+             }
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$"
+            },
+            "timezone": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "overnight_holding_allowed": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "required": [
+          "allowed"
+         ],
+         "properties": {
+          "allowed": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "close_deadline": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "properties": {
+            "weekday": {
+             "enum": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT",
+              "SUN"
+             ]
+            },
+            "weekdays": {
+             "type": "array",
+             "items": {
+              "enum": [
+               "MON",
+               "TUE",
+               "WED",
+               "THU",
+               "FRI",
+               "SAT",
+               "SUN"
+              ]
+             }
+            },
+            "time": {
+             "type": "string",
+             "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$"
+            },
+            "timezone": {
+             "type": "string"
+            }
+           }
+          },
+          "applies_to": {}
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "instrument_restrictions": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "mode": {
+           "enum": [
+            "allowlist",
+            "blocklist",
+            "none"
+           ]
+          },
+          "symbols": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "asset_classes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "expert_advisor_rules": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "allowed": {
+           "enum": [
+            true,
+            false,
+            "conditional",
+            null
+           ]
+          },
+          "conditions": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "arbitrage_latency_rules": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "policy": {
+           "enum": [
+            "prohibited",
+            "allowed",
+            "conditional",
+            "not_mentioned",
+            null
+           ]
+          },
+          "text": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "copy_trading_rules": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "policy": {
+           "enum": [
+            "prohibited",
+            "allowed",
+            "conditional",
+            "not_mentioned",
+            null
+           ]
+          },
+          "between_own_accounts": {
+           "enum": [
+            "prohibited",
+            "allowed",
+            "conditional",
+            "not_mentioned",
+            null
+           ]
+          },
+          "from_third_parties": {
+           "enum": [
+            "prohibited",
+            "allowed",
+            "conditional",
+            "not_mentioned",
+            null
+           ]
+          },
+          "text": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "hedging_rules": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "same_account": {
+           "enum": [
+            "prohibited",
+            "allowed",
+            "conditional",
+            "not_mentioned",
+            null
+           ]
+          },
+          "across_accounts": {
+           "enum": [
+            "prohibited",
+            "allowed",
+            "conditional",
+            "not_mentioned",
+            null
+           ]
+          },
+          "across_firms": {
+           "enum": [
+            "prohibited",
+            "allowed",
+            "conditional",
+            "not_mentioned",
+            null
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "inactivity_rule": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "max_inactive_days": {
+           "type": [
+            "number",
+            "null"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "payout_rules": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "funded_account_differences": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/rule"
+    },
+    {
+     "properties": {
+      "value": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": [
+          "array",
+          "object",
+          "string"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "news_trading_rules": {
+   "type": "array",
+   "items": {
+    "allOf": [
+     {
+      "$ref": "#/$defs/item"
+     },
+     {
+      "properties": {
+       "restricted": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "event_scope": {
+        "enum": [
+         "high_impact",
+         "high_and_medium_impact",
+         "firm_list",
+         "all",
+         null
+        ]
+       },
+       "event_list": {
+        "type": "array"
+       },
+       "window_before_seconds": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "window_after_seconds": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "restricted_actions": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "open",
+          "close",
+          "hold",
+          "pending_order_execution",
+          "stop_loss_take_profit_execution"
+         ]
+        }
+       },
+       "affected_instruments": {
+        "enum": [
+         "currency_match",
+         "firm_list",
+         "all",
+         null
+        ]
+       },
+       "applies_to_phase": {
+        "type": [
+         "array",
+         "null"
+        ]
+       },
+       "consequence": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "$ref": "#/$defs/placeholder"
+      },
+      "else": {
+       "required": [
+        "restricted"
+       ]
+      }
+     }
+    ]
+   },
+   "description": "An empty list means NOT ANALYSED and is never read as 'the firm has no such rule': record the entries, or one placeholder entry (see $defs/placeholder)."
+  },
+  "mandatory_close_times": {
+   "type": "array",
+   "items": {
+    "allOf": [
+     {
+      "$ref": "#/$defs/item"
+     },
+     {
+      "properties": {
+       "label": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "weekdays": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "enum": [
+          "MON",
+          "TUE",
+          "WED",
+          "THU",
+          "FRI",
+          "SAT",
+          "SUN"
+         ]
+        }
+       },
+       "time": {
+        "type": "string",
+        "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$"
+       },
+       "timezone": {
+        "type": "string"
+       },
+       "applies_to": {},
+       "includes_pending_orders": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "description": "An empty list means NOT ANALYSED and is never read as 'the firm has no such rule': record the entries, or one placeholder entry (see $defs/placeholder)."
+  },
+  "trading_session_restrictions": {
+   "type": "array",
+   "items": {
+    "allOf": [
+     {
+      "$ref": "#/$defs/item"
+     },
+     {
+      "properties": {
+       "type": {
+        "enum": [
+         "allowed_window",
+         "blocked_window"
+        ]
+       },
+       "weekdays": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "enum": [
+          "MON",
+          "TUE",
+          "WED",
+          "THU",
+          "FRI",
+          "SAT",
+          "SUN"
+         ]
+        }
+       },
+       "start": {
+        "type": "string",
+        "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$"
+       },
+       "end": {
+        "type": "string",
+        "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$"
+       },
+       "timezone": {
+        "type": "string"
+       },
+       "applies_to": {}
+      }
+     }
+    ]
+   },
+   "description": "An empty list means NOT ANALYSED and is never read as 'the firm has no such rule': record the entries, or one placeholder entry (see $defs/placeholder)."
+  },
+  "restricted_strategies": {
+   "type": "array",
+   "items": {
+    "allOf": [
+     {
+      "$ref": "#/$defs/item"
+     },
+     {
+      "properties": {
+       "category": {
+        "type": "string"
+       },
+       "policy": {
+        "enum": [
+         "prohibited",
+         "allowed",
+         "conditional",
+         "not_mentioned"
+        ]
+       },
+       "conditions": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "$ref": "#/$defs/placeholder"
+      },
+      "else": {
+       "required": [
+        "category",
+        "policy"
+       ]
+      }
+     }
+    ]
+   },
+   "description": "An empty list means NOT ANALYSED and is never read as 'the firm has no such rule': record the entries, or one placeholder entry (see $defs/placeholder)."
+  },
+  "consistency_rules": {
+   "type": "array",
+   "items": {
+    "allOf": [
+     {
+      "$ref": "#/$defs/item"
+     },
+     {
+      "properties": {
+       "type": {
+        "type": "string"
+       },
+       "threshold_percent": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "evaluated_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "applies_to_phase": {
+        "type": [
+         "array",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "$ref": "#/$defs/placeholder"
+      },
+      "else": {
+       "required": [
+        "type"
+       ]
+      }
+     }
+    ]
+   },
+   "description": "An empty list means NOT ANALYSED and is never read as 'the firm has no such rule': record the entries, or one placeholder entry (see $defs/placeholder)."
+  },
+  "other_rules": {
+   "type": "array",
+   "items": {
+    "allOf": [
+     {
+      "$ref": "#/$defs/item"
+     },
+     {
+      "properties": {
+       "title": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "text": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "additionalProperties": true,
+ "$defs": {
+  "rule": {
+   "type": "object",
+   "required": [
+    "value",
+    "status"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "VERIFIED",
+      "UNVERIFIED",
+      "NOT_APPLICABLE"
+     ],
+     "description": "VERIFIED = stated in an official source retrieved on verified_at. UNVERIFIED = anything else. NOT_APPLICABLE = the firm states it has no such rule."
+    },
+    "unverified_reason": {
+     "enum": [
+      "NOT_ANALYSED",
+      "NOT_FOUND",
+      "AMBIGUOUS",
+      "CONTRADICTORY",
+      "SECONDARY_SOURCE_ONLY",
+      "STALE",
+      "USER_STATED",
+      null
+     ]
+    },
+    "source_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "source_locator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "verified_at": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "description": "A rule object: value + status + provenance. value stays null when unknown."
+  },
+  "item": {
+   "type": "object",
+   "required": [
+    "id",
+    "status"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "VERIFIED",
+      "UNVERIFIED",
+      "NOT_APPLICABLE"
+     ],
+     "description": "VERIFIED = stated in an official source retrieved on verified_at. UNVERIFIED = anything else. NOT_APPLICABLE = the firm states it has no such rule."
+    },
+    "unverified_reason": {
+     "enum": [
+      "NOT_ANALYSED",
+      "NOT_FOUND",
+      "AMBIGUOUS",
+      "CONTRADICTORY",
+      "SECONDARY_SOURCE_ONLY",
+      "STALE",
+      "USER_STATED",
+      null
+     ]
+    },
+    "source_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "source_locator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "verified_at": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "description": "A list entry that carries its own status and provenance."
+  },
+  "placeholder": {
+   "description": "A list entry that records the absence of a rule instead of a rule: the firm states it has none (NOT_APPLICABLE), or the official sources say nothing (UNVERIFIED with NOT_FOUND). Such an entry needs only id, status and provenance.",
+   "anyOf": [
+    {
+     "properties": {
+      "status": {
+       "const": "NOT_APPLICABLE"
+      }
+     },
+     "required": [
+      "status"
+     ]
+    },
+    {
+     "properties": {
+      "status": {
+       "const": "UNVERIFIED"
+      },
+      "unverified_reason": {
+       "enum": [
+        "NOT_FOUND",
+        "NOT_ANALYSED"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "unverified_reason"
+     ]
+    }
+   ]
+  }
+ }
+}
