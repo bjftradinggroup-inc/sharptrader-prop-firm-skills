@@ -1,0 +1,13 @@
+{
+  "as_of": "2026-12-02T20:30:00+00:00",
+  "equity_source": "broker_reported",
+  "account_status": "active",
+  "balance": 100250.0,
+  "equity": 100150.0,
+  "floating_pnl": -100.0,
+  "day_start_balance": 100200.0,
+  "day_start_equity": null,
+  "hwm": {},
+  "open_positions": [],
+  "data_gaps": []
+}

@@ -1,0 +1,121 @@
+{
+  "as_of": "2026-12-02T20:30:00+00:00",
+  "sharptrader": {
+    "local_utc_offset": "+00:00"
+  },
+  "news": {
+    "event_count": 5,
+    "enabled_count": 5,
+    "before_seconds": 10,
+    "after_seconds": 10,
+    "include_high": true
+  },
+  "flow": {
+    "hold_median_seconds": 111.8,
+    "hold_p10_seconds": 46.2,
+    "held_under_60s_percent": 19.4,
+    "trades": 36,
+    "period": "week"
+  },
+  "strategies": [
+    {
+      "id": 1,
+      "label": "trend",
+      "type": "TrendPulse",
+      "status": "Stopped",
+      "trade_sessions": [
+        "PropAcct"
+      ],
+      "use_news_filter": false,
+      "news_action": 0,
+      "time_to_start": "00:00:00",
+      "time_to_stop": "00:00:00",
+      "close_on_days": null,
+      "equity_manager": {
+        "enabled": false
+      },
+      "categories": [
+        "momentum_fast_feed"
+      ],
+      "category_evidence": [
+        "FastSessionName set"
+      ],
+      "open_orders": 0,
+      "instruments": [
+        {
+          "symbol": "XAUUSD",
+          "enabled": true,
+          "volume": 1.0,
+          "volume_units": "units",
+          "volume_lots": 0.01,
+          "stop_loss_points": 150,
+          "stop_kind": "hidden",
+          "worst_case_loss_per_trade": 1.5
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "lock",
+      "type": "LockCL2",
+      "status": "Stopped",
+      "trade_sessions": [
+        "PropAcct",
+        "Other"
+      ],
+      "use_news_filter": true,
+      "news_action": 1,
+      "time_to_start": "00:00:00",
+      "time_to_stop": "00:00:00",
+      "close_on_days": {
+        "MON": false,
+        "TUE": false,
+        "WED": false,
+        "THU": false,
+        "FRI": true,
+        "SAT": false
+      },
+      "close_time": "20:29:59",
+      "equity_manager": {
+        "enabled": false
+      },
+      "equity_control": {
+        "enabled": false
+      },
+      "two_leg": true,
+      "single_session": false,
+      "min_order_lifetime_seconds": 600,
+      "categories": [
+        "latency_arbitrage",
+        "cross_account_hedging"
+      ],
+      "category_evidence": [
+        "allowArbitrage1=true"
+      ],
+      "open_orders": 0,
+      "instruments": [
+        {
+          "symbol": "EURUSD",
+          "enabled": true,
+          "volume": 0.5,
+          "volume_units": "lots",
+          "volume_lots": 0.5,
+          "stop_loss_points": 40,
+          "stop_kind": "hidden",
+          "worst_case_loss_per_trade": 20.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "elsewhere",
+      "type": "Hedge",
+      "status": "Running",
+      "trade_sessions": [
+        "NotThisAccount"
+      ],
+      "use_news_filter": false,
+      "instruments": []
+    }
+  ]
+}
