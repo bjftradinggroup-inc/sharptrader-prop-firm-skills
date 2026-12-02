@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SharpTrader — Prop Firm Challenge Control Center</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one status strip, ten tabs, each a stack of panels read from data/control-center.json.
+   Single dark look by request; same family as the Monitoring & Analytics Control Center. */
+:root{
+  color-scheme:dark;
+  --bg:#0e1116; --panel:#151a21; --panel-2:#1b212a; --line:#27303c; --line-2:#323d4b;
+  --fg:#e7ebf0; --fg-2:#aab4c0; --fg-3:#7c8896;
+  --accent:#5aa2f0; --series:#3987e5;
+  --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b; --unknown:#8b95a3;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.45;padding:16px 16px 48px}
+.wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:20px;font-weight:600;margin:0;letter-spacing:.01em;text-wrap:balance}
+h2{font-size:13px;font-weight:600;margin:0;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-2)}
+h3{font-size:14px;font-weight:600;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.head .sub{color:var(--fg-3);font-size:12px;margin-top:4px;max-width:70ch}
+.fresh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--fg-2)}
+.tag{border:1px solid var(--line-2);border-radius:4px;padding:3px 8px;font-family:var(--mono);font-size:11px;color:var(--fg-2);white-space:nowrap}
+.note{border:1px solid var(--line-2);border-left:3px solid var(--warn);background:var(--panel);padding:9px 12px;border-radius:4px;font-size:13px;color:var(--fg-2)}
+.note.info{border-left-color:var(--accent)} .note.crit{border-left-color:var(--crit)}
+.note b{color:var(--fg)}
+nav{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav button{font:inherit;cursor:pointer;border:0;border-bottom:2px solid transparent;background:none;color:var(--fg-2);padding:8px 12px;white-space:nowrap}
+nav button:hover{color:var(--fg)}
+nav button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--accent)}
+nav .cnt{font-family:var(--mono);font-size:11px;margin-left:6px;padding:1px 5px;border-radius:8px;background:var(--serious);color:#14110f}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tile{background:var(--panel);padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.tile .k{font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.06em}
+.tile .v{font-family:var(--mono);font-size:19px;font-weight:500;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .v.t{font-family:var(--sans);font-size:15px;font-weight:600}
+.tile .d{font-size:12px;color:var(--fg-3);overflow-wrap:anywhere}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-width:0}
+.panel>header{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.panel>header .src{font-size:11px;color:var(--fg-3);font-family:var(--mono)}
+.panel .body{padding:12px 14px;display:flex;flex-direction:column;gap:8px;color:var(--fg-2)}
+.panel .body b{color:var(--fg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;font-weight:500;color:var(--fg-3);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:var(--panel)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.m{font-family:var(--mono);font-size:12px;white-space:nowrap}
+td.w{min-width:200px;max-width:460px;overflow-wrap:anywhere}
+td.g{color:var(--fg-3);font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:var(--panel-2)}
+tr:last-child td{border-bottom:0}
+.pos{color:#4cc38a}.neg{color:#f07070}
+.pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:3px;border:1px solid var(--line-2);white-space:nowrap;color:var(--fg)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--unknown);flex:none}
+.pill.good i{background:var(--good)}.pill.warn i{background:var(--warn)}.pill.serious i{background:var(--serious)}.pill.crit i{background:var(--crit)}.pill.info i{background:var(--accent)}
+.pill.crit{border-color:var(--crit)}.pill.serious{border-color:#8a4a31}.pill.warn{border-color:#7a5a12}
+.empty{color:var(--fg-3);font-size:13px;padding:14px}
+.na{color:var(--fg-3);font-family:var(--mono);font-size:12px}
+.alert{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.alert:last-child{border-bottom:0}
+.alert .t{font-weight:500}.alert .x{color:var(--fg-2);font-size:13px;grid-column:2;overflow-wrap:anywhere}
+.alert .x b{color:var(--fg);font-weight:500}
+.alert .meta{color:var(--fg-3);font-size:12px;font-family:var(--mono);grid-column:2;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line)} details:last-child{border-bottom:0}
+summary{padding:9px 14px;cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+summary .s{color:var(--fg-3);font-size:12px}
+ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.meter{height:10px;background:var(--panel-2);border-radius:5px;overflow:hidden;position:relative}
+.meter span{display:block;height:100%;background:var(--series);border-radius:5px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;font-size:12px;color:var(--fg-2)}
+.bar .track{height:10px;background:var(--panel-2);border-radius:0 4px 4px 0;overflow:hidden}
+.bar .track span{display:block;height:100%;background:var(--series);border-radius:0 4px 4px 0;min-width:1px}
+.bar .val{font-family:var(--mono);text-align:right;color:var(--fg)}
+.bar.dv{grid-template-columns:150px 1fr 90px}
+.track2{position:relative;height:10px;background:var(--panel-2);border-radius:4px}
+.track2::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line-2)}
+.track2 i{position:absolute;top:0;bottom:0;background:var(--series);border-radius:2px;min-width:1px}
+.chart svg{display:block;width:100%;height:auto}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel-2);border:1px solid var(--line-2);border-radius:4px;padding:6px 9px;font-size:12px;font-family:var(--mono);max-width:260px;color:var(--fg)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px}
+.steps li::before{content:counter(s);font-family:var(--mono);font-size:11px;color:var(--fg-3);border:1px solid var(--line-2);border-radius:3px;text-align:center;height:20px;line-height:18px}
+code{font-family:var(--mono);font-size:12px;background:var(--panel-2);padding:1px 5px;border-radius:3px;color:var(--fg)}
+@media (max-width:520px){.tile .v{font-size:16px} th,td{padding:6px 8px} .bar{grid-template-columns:84px 1fr 48px} .bar.dv{grid-template-columns:96px 1fr 76px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>SharpTrader — Prop Firm Challenge Control Center</h1>
+      <p class="sub">Compliance view of a prop firm challenge account traded through SharpTrader. Read-only: nothing here places, closes or changes anything. Times are UTC unless a firm timezone is named.</p>
+    </div>
+    <div class="fresh" id="fresh"><span class="tag">READ-ONLY</span><span class="tag">SNAPSHOT · NOT LIVE</span><span id="freshText">Loading saved data…</span></div>
+  </div>
+  <div class="note crit" id="banner" hidden></div>
+  <nav id="nav" role="tablist" aria-label="Sections"></nav>
+  <section id="view" aria-live="polite"></section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const TABS=[["overview","Overview"],["rules","Prop Firm Rules"],["settings-compliance","Settings Compliance"],["risk","Risk Guardian"],["sessions","Trading Sessions"],["preflight","Trade Preflight"],["progress","Challenge Progress"],["reports","Reports"],["alerts","Alerts"],["automation","Automation Status"]];
+let D=null,tab="overview",ERR=null;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dtf=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+const fmtT=v=>{if(!v)return NA("no time recorded");const d=new Date(v);return isNaN(d)?esc(v):esc(dtf.format(d)+" UTC")};
+const NA=why=>`<span class="na" title="${esc(why||"Not available")}">UNKNOWN</span>`;
+const num=(v,dp=2)=>(v===null||v===undefined||v===""||isNaN(+v))?null:(+v).toLocaleString("en-US",{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const N=(v,dp=2,why)=>num(v,dp)??NA(why||"Not reported by SharpTrader");
+const money=(v,why)=>{const s=num(v,2);if(s===null)return NA(why);return `<span class="${+v>0?"pos":+v<0?"neg":""}">${+v>0?"+":""}${s}</span>`};
+const ago=v=>{const m=Math.round((Date.now()-new Date(v))/60000);if(isNaN(m))return "";if(m<1)return "just now";if(m<60)return m+" min ago";const h=Math.round(m/60);return h<48?h+" h ago":Math.round(h/24)+" d ago"};
+const stClass=s=>{s=String(s||"").toUpperCase();
+  if(/^(CRITICAL|VIOLATION|BLOCK|BLOCKED|FAILED|PAST.DUE|IN WINDOW|IN RESTRICTED WINDOW)/.test(s))return "crit";
+  if(/^(HIGH RISK|DISCONNECTED|ATTENTION|WARN.15)/.test(s))return "serious";
+  if(/^(WARNING|WARN|PARTIAL|STOPPED|NOT VERIFIED|UNVERIFIED|AGEING|STALE|APPROACHING|WINDOW APPROACHING)/.test(s))return "warn";
+  if(/^(COMPLIANT|PASS|CONNECTED|OK|FULL|APPROVED|GENERATED|VERIFIED|RUNNING|FRESH|COMPUTED|ACTIVE|CLEAR|NOT RESTRICTED)/.test(s))return "good";
+  if(/^INFO/.test(s))return "info";return ""};
+const pill=s=>`<span class="pill ${stClass(s)}"><i></i>${esc(s||"UNKNOWN")}</span>`;
+const short=l=>{l=String(l||"");const m=l.match(/^(.+?)[_ ]([0-9a-f]{8})-[0-9a-f-]{20,}$/i);return m?m[1]+" "+m[2]:l};
+const tile=(k,v,d,text)=>`<div class="tile"><span class="k">${esc(k)}</span><span class="v${text?" t":""}">${v}</span><span class="d">${d||""}</span></div>`;
+const panel=(title,src,body,id)=>`<div class="panel"${id?` id="${id}"`:""}><header><h2>${esc(title)}</h2><span class="src">${src||""}</span></header>${body}</div>`;
+const body=html=>`<div class="body">${html}</div>`;
+function table(cols,rows,emptyMsg){
+  if(!rows||!rows.length)return `<div class="empty">${esc(emptyMsg||"No rows.")}</div>`;
+  return `<div class="tw"><table><thead><tr>${cols.map(c=>`<th class="${c.n?"n":""}">${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>r&&r.__group?`<tr><td class="g" colspan="${cols.length}">${esc(r.__group)}</td></tr>`:`<tr>${cols.map(c=>`<td class="${c.n?"n":c.c||""}">${c.f?c.f(r):esc(r[c.k]??"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+const live=t=>`read ${fmtT(t)}`;
+const SEV={CRITICAL:5,"HIGH RISK":4,WARNING:3,UNKNOWN:2,INFO:1};
+const ident=v=>typeof v==="string"&&/^[a-z][a-z0-9]*(_[a-z0-9]+)+$/.test(v)?v.replace(/_/g," "):v;
+const blank=x=>x===null||x===undefined||(Array.isArray(x)&&!x.length)||(typeof x==="object"&&!Array.isArray(x)&&!Object.keys(x).length);
+const val=(v,nested)=>{if(v===null||v===undefined)return NA("No value recorded");if(typeof v==="boolean")return v?"yes":"no";
+  if(typeof v==="number")return esc(v.toLocaleString("en-US",{maximumFractionDigits:6}));
+  if(Array.isArray(v))return v.length?v.map(x=>val(x,true)).join(", "):"none";
+  if(typeof v==="object"){const kv=([k,x])=>esc(k.replace(/_/g," "))+": "+val(x,true);
+    if(v.amount!==undefined&&v.unit){const rest=Object.entries(v).filter(([k,x])=>!["amount","unit","percent_of"].includes(k)&&!blank(x));
+      return (v.unit==="percent"?`${esc(v.amount)}% of ${esc(ident(v.percent_of||"the base"))}`:esc(num(v.amount,2)??v.amount))+(rest.length?"; "+rest.map(kv).join(", "):"")}
+    const parts=Object.entries(v).filter(([,x])=>!blank(x)).map(kv);
+    return parts.length?(nested?"("+parts.join(", ")+")":parts.join(", ")):NA("No value recorded")}
+  return esc(ident(v))};
+const px=v=>(v===null||v===undefined||isNaN(+v))?NA("No price"):esc((+v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:5}));
+const plural=(k,one,many)=>`${k} ${k===1?one:many}`;
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtLocal=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(Z|[+-]\d{2}:\d{2})$/.exec(v||"");if(!m)return v?esc(v):NA("No time");
+  return esc(`${WD[new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).getUTCDay()]} ${+m[3]} ${MO[+m[2]-1]} ${m[4]}:${m[5]}${m[6]&&m[6]!=="00"?":"+m[6]:""} ${m[7]==="Z"||m[7]==="+00:00"?"UTC":"UTC"+m[7]}`)};
+const hms=d=>String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")+(d.getUTCSeconds()?":"+String(d.getUTCSeconds()).padStart(2,"0"):"");
+const fmtRange=(a,b)=>{const x=new Date(a),y=new Date(b);if(isNaN(x)||isNaN(y))return NA("No time");const day=d=>d.getUTCDate()+" "+MO[d.getUTCMonth()];
+  return esc(day(x)+" "+hms(x)+" to "+(day(x)===day(y)?"":day(y)+" ")+hms(y)+" UTC")};
+const rulePill=r=>pill(r.status==="UNVERIFIED"?"UNVERIFIED · "+String(r.unverified_reason||r.reason||"").replace(/_/g," "):String(r.status||"UNKNOWN").replace(/_/g," "));
+const floatSrc=pos=>{const src=[...new Set(pos.map(o=>o.floating_pnl_source).filter(Boolean))];return !pos.length?"no open positions":src.length===1?src[0]:"sum of the open positions"};
+
+/* ---------- alerts ---------- */
+function alertList(list,empty){if(!list||!list.length)return `<div class="empty">${esc(empty)}</div>`;
+  return list.map(a=>{const f=[];
+    if(a.applicable_rule)f.push(`<b>Rule:</b> ${esc(a.applicable_rule)}`);
+    if(a.current_measured_value!=null)f.push(`<b>Measured:</b> ${esc(a.current_measured_value)}`);
+    if(a.maximum_allowed_value!=null)f.push(`<b>Allowed:</b> ${esc(a.maximum_allowed_value)}`);
+    if(a.remaining_buffer!=null)f.push(`<b>Buffer left:</b> ${esc(num(a.remaining_buffer)??a.remaining_buffer)}`);
+    if(a.time_until_deadline_minutes!=null)f.push(`<b>Time to deadline:</b> ${esc(a.time_until_deadline_minutes)} min`);
+    return `<div class="alert">${pill(a.category)}<span class="t">${esc(short(a.title))}</span>
+      ${f.length?`<span class="x">${f.join(" · ")}</span>`:""}
+      ${a.detail?`<span class="x">${esc(a.detail)}</span>`:""}
+      ${a.recommended_action?`<span class="x"><b>Recommended:</b> ${esc(a.recommended_action)}</span>`:""}
+      <span class="meta">${[a.account,a.prop_firm||"no prop firm linked",(a.source_tools||[]).join(", ")].filter(Boolean).map(esc).join(" · ")} · raised ${fmtT(a.raised_at)}</span></div>`}).join("")}
+const active=()=>((D.alerts||{}).active||[]).slice().sort((a,b)=>(SEV[b.category]||0)-(SEV[a.category]||0));
+
+/* ---------- tabs ---------- */
+const V={};
+const limitText=b=>{if(!b)return NA();if(b.status==="COMPUTED")return b.breached?`<span class="neg">${num(b.remaining)}</span>`:num(b.remaining);if(b.status==="NOT_APPLICABLE")return `<span class="na">no such limit</span>`;return NA((b.missing||[]).join("; "))};
+const limitWhy=b=>!b?"":b.status==="COMPUTED"?`${num(b.consumed_percent,0)}% used · floor ${num(b.floor)}`:b.status==="NOT_APPLICABLE"?"":esc("needs: "+((b.missing||[])[0]||"rules").replace(/ \(.*/,""));
+
+V.overview=()=>{const p=D.profile,al=active(),hi=al.filter(a=>SEV[a.category]>=4).length,pos=D.open_positions||[];
+  const fl=pos.reduce((a,o)=>a+(+o.floating_pnl||0),0),acct=(D.sessions||[]).find(s=>s.name===(D.account||{}).session)||{};
+  const m=D.matrix||{},unk=(m.counts||{}).UNKNOWN||0,tg=(D.progress||{}).profit_target;
+  return (p?"":`<div class="note"><b>No prop firm challenge is linked yet.</b> Everything below was read from SharpTrader. Every figure that depends on a firm's rules is shown as UNKNOWN until a verified rules profile exists: none is assumed.</div>`)
+  +`<div class="tiles">
+    ${tile("Account",esc((D.account||{}).label||"—"),pill(acct.trade_status||"UNKNOWN")+" trading · "+pill(acct.quote_status||"UNKNOWN")+" quotes",1)}
+    ${tile("Prop firm",p?esc(p.prop_firm):NA("No rules profile"),p?"":"not configured",1)}
+    ${tile("Challenge phase",p?esc(p.challenge_type+" / "+p.phase):NA("No rules profile"),p?"profile v"+esc(p.profile_version):"not configured",1)}
+    ${tile("Compliance status",pill(m.overall||"UNKNOWN"),unk?`${unk} of ${(m.rows||[]).length} checks cannot be evaluated`:"",1)}
+    ${tile("Profit target",tg&&tg.status==="COMPUTED"?num(tg.progress_percent,1)+"%":NA("No profit target in a rules profile"),tg&&tg.status==="COMPUTED"?`${num(tg.achieved_closed)} of ${num(tg.target_amount)}`:"no rules profile")}
+    ${tile("Daily loss allowance left",limitText((D.risk||{}).daily),limitWhy((D.risk||{}).daily))}
+    ${tile("Overall loss allowance left",limitText((D.risk||{}).overall),limitWhy((D.risk||{}).overall))}
+    ${tile("Open positions",pos.length,pos.length?`floating ${money(fl)}${/^recomputed/.test(floatSrc(pos))?" (recomputed)":""}`:"none")}
+    ${tile("Active alerts",al.length,hi?`<span class="neg">${hi} high risk or critical</span>`:"none high risk")}
+  </div>`
+  +panel("What is needed before compliance can be judged",`${(D.checklist||[]).filter(c=>c.status==="OK").length} of ${(D.checklist||[]).length} ready`,table([{h:"Item",k:"item"},{h:"State",f:r=>pill(r.status)},{h:"Detail",k:"detail",c:"w"}],D.checklist||[]),"checklist")
+  +`<div class="grid2">${panel("Sessions",live(D.data_time),sessTable(D.sessions||[],true),"ov-sessions")}
+    ${panel("Most severe alerts",`${al.length} active`,alertList(al.slice(0,4),"No active alerts."),"ov-alerts")}</div>`
+  +panel("Open positions",live(D.data_time),posTable(pos),"ov-positions")};
+
+const sessTable=(ss,brief)=>table([{h:"Session",k:"name"},{h:"Link",f:r=>esc(r.trade_connection||"")},{h:"Quotes",f:r=>pill(r.quote_status)},{h:"Trading",f:r=>pill(r.trade_status)},
+  {h:"Balance",n:1,f:r=>N(r.balance,2,r.equity_note||"Not reported for this session")},{h:"Equity",n:1,f:r=>N(r.equity,2,r.equity_note||"Not reported for this session")},{h:"Open",k:"open_orders",n:1}]
+  .concat(brief?[]:[{h:"Last tick",c:"m",f:r=>fmtT(r.last_tick)},{h:"Avg slip close (pts)",n:1,f:r=>N(r.avg_slippage_close,0,"No executions")},{h:"Avg exec ms",n:1,f:r=>N(r.avg_exec_ms_close,0,"No executions")}]),ss,"No sessions in the snapshot.");
+const posTable=pos=>table([{h:"Ticket",k:"ticket",c:"m"},{h:"Strategy",f:r=>esc(short(r.strategy))+" "+pill(r.strategy_status)},{h:"Instrument",k:"symbol"},{h:"Side",k:"side"},{h:"Volume",f:r=>esc(r.volume+" "+(r.volume_units||""))},
+  {h:"Open price",n:1,f:r=>px(r.open_price)},{h:"Opened",c:"m",f:r=>fmtT(r.open_time)},{h:"Floating PnL",n:1,f:r=>money(r.floating_pnl)},
+  {h:"Stop",f:r=>r.stop_price?`${esc(r.stop_price)} <span class="na">${esc(r.stop_kind)}</span>`:NA("No stop")},{h:"Note",c:"w",f:r=>esc([r.floating_pnl_source,r.take_profit_note].filter(Boolean).join(". "))}],pos,"No open positions in the snapshot.");
+
+const META=["id","status","unverified_reason","source_ids","source_locator","verified_at","note"];
+V.rules=()=>{const p=D.profile,cat=D.rule_catalog||[];
+  const rows=[];cat.forEach(g=>{rows.push({__group:g.group});g.rules.forEach(r=>rows.push(r))});
+  if(!p)return `<div class="note info"><b>No rules have been verified.</b> Name the prop firm, the challenge type and the phase (or give the official rules link). The Rules Analyzer then reads the firm's own pages and fills each line below with its value, its source link and the date it was checked. A rule it cannot find is recorded as not found, never filled with a typical value.</div>`
+    +panel("Rules to verify for each challenge",`${rows.filter(r=>!r.__group).length} rule groups`,table([{h:"Rule",k:"label"},{h:"Value",f:()=>NA("Not analysed yet")},{h:"Status",f:()=>pill("NOT ANALYSED")},{h:"Official source",f:()=>NA("No source yet")},{h:"Verified",f:()=>NA("Never")}],rows),"rules-catalog");
+  const src=Object.fromEntries((p.official_sources||[]).map(s=>[s.id,s]));
+  const link=ids=>(ids||[]).map(i=>src[i]&&/^https:\/\//.test(src[i].url)?`<a href="${esc(src[i].url)}">${esc(src[i].title||i)}</a>`:esc(i)).join(", ")||NA("No source");
+  const soft=t=>`<span class="na" style="white-space:normal">${t}</span>`;
+  const out=[];cat.forEach(g=>{out.push({__group:g.group});g.rules.forEach(r=>{const v=p[r.key];
+    if(Array.isArray(v)){
+      if(!v.length){out.push({label:r.label,value:soft("nothing recorded"),status:r.key==="other_rules"?"NONE RECORDED":"NOT ANALYSED",src:NA("No source"),at:null});return}
+      v.forEach(it=>{const o={...it};META.forEach(k=>delete o[k]);
+        const ph=it.status==="NOT_APPLICABLE"||(it.status==="UNVERIFIED"&&["NOT_FOUND","NOT_ANALYSED"].includes(it.unverified_reason));
+        out.push({label:r.label+(ph?"":" · "+(it.id||"")),value:ph?soft(it.status==="NOT_APPLICABLE"?"the firm states it has none":"not found in the official sources"):val(o),
+          status:it.status,unverified_reason:it.unverified_reason,src:link(it.source_ids),at:it.verified_at,note:it.note})})}
+    else if(v&&typeof v==="object")out.push({label:r.label,value:v.status==="NOT_APPLICABLE"?soft("no such rule"):val(v.value),status:v.status,unverified_reason:v.unverified_reason,src:link(v.source_ids),at:v.verified_at,note:v.note});
+    else out.push({label:r.label,value:NA("Missing from the profile"),status:"NOT ANALYSED",src:NA("No source"),at:null})})});
+  const pv=D.profile_validation||{},unv=pv.unverified_count??out.filter(r=>r.status==="UNVERIFIED"||r.status==="NOT ANALYSED").length;
+  return `<div class="tiles">${tile("Prop firm",esc(p.prop_firm),esc(p.challenge_type+" / "+ident(p.phase)),1)}${tile("Profile",esc(p.profile_id),"version "+esc(p.profile_version),1)}${tile("Rules verified",esc(p.rules_verified_at||"never"),"next review "+esc(p.next_rule_review_due||"not set"),1)}${tile("Unverified rules",unv,unv?"confirm with the firm before trading":"none")}${tile("Verification",pill(pv.fully_verified?"VERIFIED":"NOT VERIFIED"),pv.fully_verified?"every rule has an official source":"manual verification required",1)}</div>`
+   +((pv.errors||[]).length?`<div class="note crit"><b>The profile has errors.</b> ${esc(pv.errors.join("; "))}</div>`:"")
+   +panel("Verified restrictions","from the firm's official sources",table([{h:"Rule",k:"label"},{h:"Value",c:"w",f:r=>r.value},{h:"Status",f:r=>rulePill(r)},{h:"Official source",c:"w",f:r=>r.src},{h:"Verified",c:"m",f:r=>esc(r.at||"")},{h:"Note",c:"w",k:"note"}],out),"rules-table")
+   +((pv.unverified||[]).length?panel("To confirm with the firm",`${pv.unverified.length} open`,table([{h:"Rule",f:r=>esc(String(r.rule).replace(/_/g," "))},{h:"Why it is open",f:r=>esc(String(r.reason||"").replace(/_/g," ").toLowerCase())},{h:"Note",c:"w",k:"note"}],pv.unverified),"rules-open"):"")
+   +((pv.warnings||[]).length?panel("Profile warnings",`${pv.warnings.length}`,body(`<ul>${pv.warnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`),"rules-warnings"):"")
+   +panel("Official sources",`${(p.official_sources||[]).length}`,table([{h:"Id",k:"id",c:"m"},{h:"Document",f:r=>/^https:\/\//.test(r.url)?`<a href="${esc(r.url)}">${esc(r.title||r.url)}</a>`:esc(r.title||r.url)},{h:"Type",f:r=>esc(ident(r.type||""))},{h:"Version",f:r=>esc(r.document_version||r.published_or_updated||"")},{h:"Retrieved",c:"m",f:r=>fmtT(r.retrieved_at)}],p.official_sources||[],"No sources recorded."),"rules-sources")};
+
+V["settings-compliance"]=()=>{const m=D.matrix||{rows:[],counts:{}},ord={VIOLATION:0,UNKNOWN:1,WARNING:2,COMPLIANT:3,"NOT APPLICABLE":4};
+  const rows=(m.rows||[]).slice().sort((a,b)=>(ord[a.status]??9)-(ord[b.status]??9));
+  const kv=o=>Object.entries(o||{}).map(([k,v])=>`<tr><td class="m">${esc(k)}</td><td class="w">${esc(typeof v==="object"&&v!==null?JSON.stringify(v):v)}</td></tr>`).join("");
+  const inv=(D.strategies||[]).map(s=>`<details><summary>${pill(s.status)}<b>${esc(short(s.label))}</b><span class="s">${esc(s.type)} · ${esc(s.sessions_text||"")} · ${(s.instruments||[]).length} enabled instrument row(s)${s.errors?` · ${s.errors} errors`:""}</span></summary>
+    <div class="body"><p><b>Classification from settings:</b> ${esc((s.categories||[]).join(", ")||"not classified")}. Evidence: ${esc((s.category_evidence||[]).join("; "))}.</p></div>
+    ${table([{h:"Instrument",f:r=>esc(r.symbol+(r.row?" · "+r.row:""))},{h:"Volume",n:1,f:r=>esc(r.volume+" "+r.volume_units)},{h:"Stop (pts)",n:1,f:r=>N(r.stop_loss_points,0)},{h:"Take-profit (pts)",n:1,f:r=>N(r.take_profit_points,0)},{h:"Trailing (pts)",n:1,f:r=>N(r.trailing_step_points,0)},{h:"Stop kind",k:"stop_kind"},{h:"Loss at the stop",n:1,f:r=>r.worst_case_loss_per_trade<0.005?"&lt; 0.01":N(r.worst_case_loss_per_trade,2)}],s.instruments||[],"No enabled instrument.")}
+    <div class="tw"><table><tbody>${kv({"News filter":`UseNewsFilter=${s.use_news_filter}, NewsAction=${s.news_action}`,"Trading window":`${s.time_to_start??"n/a"} to ${s.time_to_stop??"n/a"}`+((s.trading_intervals||[]).length?"; intervals "+s.trading_intervals.join(", "):""),
+      "Close by weekday":s.close_on_days?Object.entries(s.close_on_days).filter(([,v])=>v).map(([k])=>k).join(", ")+(Object.values(s.close_on_days).some(Boolean)?" at "+s.close_time:"none enabled (CloseTime "+s.close_time+")"):"no such setting for this type",
+      "Equity manager":s.equity_manager&&s.equity_manager.enabled?"on":"off","Equity control":s.equity_control?(s.equity_control.enabled?"on":"off"):"no such setting for this type","Feed session":s.feed_session,"Disabled instruments":(s.disabled_instruments||[]).join(", ")||"none",...(s.other||{})})}</tbody></table></div></details>`).join("");
+  return (D.profile?"":`<div class="note"><b>The requirement column is UNKNOWN because no rules profile exists.</b> The settings column is real: it is what SharpTrader is configured to do today.</div>`)
+   +`<div class="tiles">${["VIOLATION","UNKNOWN","WARNING","COMPLIANT","NOT APPLICABLE"].map(k=>tile(k,(m.counts||{})[k]||0,"")).join("")}${tile("Overall",pill(m.overall||"UNKNOWN"),"compliant only when nothing is open",1)}</div>`
+   +panel("Compliance matrix",live(m.as_of||D.data_time),table([{h:"Rule",k:"rule"},{h:"Strategy",f:r=>esc(r.strategy?short(r.strategy):"account")},{h:"Prop firm requirement",k:"requirement",c:"w"},{h:"SharpTrader setting",k:"setting",c:"w"},{h:"Status",f:r=>pill(r.status)},{h:"Required action",c:"w",f:r=>esc(r.required_action)+(r.limitation?`<br><span class="na" style="white-space:normal">${esc(r.limitation)}</span>`:"")}],rows,"No matrix saved."),"matrix")
+   +panel("Strategy settings on this session",`${(D.strategies||[]).length} strategies · get_strategy_settings, get_strategy_instruments`,inv||`<div class="empty">None.</div>`,"inventory")
+   +panel("Strategies on other sessions","not judged here",table([{h:"Strategy",f:r=>esc(short(r.label))},{h:"Type",k:"type"},{h:"Status",f:r=>pill(r.status)},{h:"Sessions",k:"sessions_text"},{h:"Note",k:"note"}],D.other_strategies||[],"None."),"other-strategies")};
+
+function limitPanel(title,b){if(!b)return "";
+  if(b.status==="COMPUTED"){const used=Math.min(100,b.consumed_percent||0);
+    return panel(title,`${esc(b.measured_on)} against ${esc(String(b.reference).replace(/_/g," "))}`,body(`<div class="meter" role="img" aria-label="${num(used,0)} percent used"><span style="width:${used}%"></span></div>
+      <p>${pill(b.alert)} <b>${num(b.remaining)}</b> left of ${num(b.limit_amount)} · ${num(b.consumed_percent,1)}% used · floor <b>${num(b.floor)}</b> · now ${num(b.measured_value)}</p>
+      ${b.provisional_note?`<p>${esc(b.provisional_note)}</p>`:""}${b.lower_bound_note?`<p>${esc(b.lower_bound_note)}</p>`:""}
+      ${b.projection?`<p>If every effective stop executes: ${num(b.projection.projected_value_if_stops_execute)}; after the internal buffer ${num(b.projection.internal_safety_buffer)} there is ${num(b.projection.remaining_after_stops_and_buffer)} left.</p>`:""}`))}
+  if(b.status==="NOT_APPLICABLE")return panel(title,"",body(`<p>${esc(b.note||"This challenge has no such limit.")}</p>`));
+  return panel(title,"cannot be computed",body(`<p>${pill("UNKNOWN")} Missing:</p><ul>${(b.missing||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`))}
+
+V.risk=()=>{const r=D.risk||{},o=r.open_risk||{},pos=D.open_positions||[],acct=(D.sessions||[]).find(s=>s.name===(D.account||{}).session)||{};
+  const today=((D.performance||{}).periods||[])[0]||{},ex=(D.performance||{}).stop_example,t=r.internal_thresholds||{};
+  const bal=acct.balance??r.balance,eq=acct.equity??r.equity;
+  const srcOf=v=>v==null?"not reported by this session":acct.balance!=null?"broker-reported":esc(String(r.equity_source||"").replace(/_/g," "));
+  return `<div class="tiles">
+    ${tile("Balance",N(bal,2,acct.equity_note),srcOf(bal))}
+    ${tile("Equity",N(eq,2,acct.equity_note),srcOf(eq))}
+    ${tile("Floating PnL",money(r.floating_pnl),esc(floatSrc(pos)))}
+    ${r.realized_pnl_today!=null?tile("Closed PnL today",money(r.realized_pnl_today),"the firm's trading day"):tile("Closed PnL today",money(today.net),`${esc(today.trades??0)} trades · SharpTrader clock, not a firm day`)}
+    ${tile("Daily loss allowance left",limitText(r.daily),limitWhy(r.daily))}
+    ${tile("Overall loss allowance left",limitText(r.overall),limitWhy(r.overall))}
+    ${tile("Risk status",pill(r.status||"UNKNOWN"),"confidence "+esc(r.confidence||"none"),1)}
+  </div>`
+  +`<div class="grid2">${limitPanel("Daily loss limit",r.daily)}${limitPanel("Overall loss limit",r.overall)}</div>`
+  +panel("Open exposure",live(D.data_time),posTable(pos)+((o.unbounded_positions||[]).length?`<div class="body"><p>${pill("HIGH RISK")} <b>${o.unbounded_positions.length} position(s) with no effective protective stop.</b> ${esc(o.unbounded_positions.map(u=>u.id+": "+u.reason).join("; "))}. The possible loss is not bounded, so no "remaining allowable risk" figure is given.</p></div>`:""),"exposure")
+  +`<div class="grid2">${panel("Exposure by strategy","loss if every effective stop executes",table([{h:"Strategy",f:x=>esc(short(x.strategy))+" "+pill(x.strategy_status||"")},{h:"Positions",k:"positions",n:1},{h:"Floating PnL",n:1,f:x=>money(x.floating_pnl)},{h:"More loss at stops",n:1,f:x=>x.unbounded_positions?NA("Stop not effective"):N(x.additional_loss_at_stops)},{h:"Unprotected",k:"unbounded_positions",n:1}],o.by_strategy||[],"No open positions."),"by-strategy")}
+   ${panel("Buffers and thresholds","internal monitoring values, not prop firm rules",body(`<p>Warning levels at <b>${esc((t.loss_allowance_percent||[]).join("%, "))}%</b> of an allowance used. Safety buffer: <b>${esc(t.safety_buffer_percent_of_limit)}%</b> of each limit, kept for spread widening, commissions, swaps and slippage.</p>
+     <p>Measured on ${esc(acct.name||"")}: average close slippage <b>${esc(acct.avg_slippage_close??"n/a")} points</b>, average execution <b>${esc(acct.avg_exec_ms_close??"n/a")} ms</b>.</p>
+     ${ex?`<p>Real stop-out today (ticket ${esc(ex.ticket)}): planned loss ${num(ex.planned_loss)}, actual ${num(ex.actual_loss)}. ${esc(ex.note)}.</p>`:""}
+     <p>Margin: ${pill((r.margin||{}).status||"UNKNOWN")} ${esc((r.margin||{}).note||"")}</p>`),"buffers")}</div>`
+  +((r.recommendations||[]).length?panel("Recommendations","nothing is done automatically",body(`<ul>${r.recommendations.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`)):"")};
+
+V.sessions=()=>{const d=D.deadlines||{},n=D.news||{},nc=D.news_check||{},st=D.sharptrader||{},p=D.profile,rs=d.daily_reset;
+  const wk=p&&p.weekend_holding_allowed&&p.weekend_holding_allowed.value;
+  const withClose=(D.strategies||[]).filter(s=>s.close_on_days&&Object.values(s.close_on_days).some(Boolean));
+  const fri=withClose.filter(s=>s.close_on_days.FRI).map(s=>short(s.label));
+  const oth=withClose.filter(s=>!s.close_on_days.FRI).map(s=>short(s.label)+" ("+Object.entries(s.close_on_days).filter(([,v])=>v).map(([k])=>k).join(", ")+" at "+s.close_time+")");
+  const next=(d.deadlines||[]).filter(x=>x.stage!=="PAST_DUE")[0];
+  const holdLine=(key,label)=>{const r=p&&p[key];if(!r)return "";const v=r.value;let t;
+    if(r.status==="NOT_APPLICABLE")t="no restriction stated by the firm";else if(!v||v.allowed==null)t=NA("Not recorded");else if(v.allowed)t="allowed";
+    else{const cd=v.close_deadline||{};t=`prohibited; close by <b>${esc([cd.weekday,(cd.weekdays||[]).join("/"),cd.time,cd.timezone].filter(Boolean).join(" "))||"a deadline that is not recorded"}</b>`
+      +(v.pending_orders_must_be_cancelled?"; pending orders must be cancelled":"")+(v.applies_to&&v.applies_to!=="all"?"; applies to "+val(v.applies_to):"")+((v.exceptions||[]).length?"; exceptions: "+esc(v.exceptions.join(", ")):"")}
+    return `<p><b>${label}:</b> ${t} ${rulePill(r)}</p>`};
+  const wins=[];(nc.rules||[]).forEach(r=>(r.windows||[]).forEach(w=>wins.push({...w,rule:r.id})));
+  const ruleLines=(nc.rules||[]).map(r=>`<p>${pill(String(r.status||"UNKNOWN").replace(/_/g," "))} <b>Rule ${esc(r.id||"")}</b> (${esc(String(r.rule_state||"").toLowerCase())}): `
+    +(r.restricted===false||r.status==="NOT_RESTRICTED"?"the firm does not restrict trading around news."
+      :`no ${esc((r.restricted_actions||[]).join(" / ")||"trading")} from ${esc(r.window_before_seconds??"?")} s before to ${esc(r.window_after_seconds??"?")} s after ${esc(ident(r.event_scope||"the listed"))} events.`
+       +(r.sharptrader_window_covers_rule===false?` SharpTrader's own window (${esc((r.sharptrader_window_seconds||{}).before)} s / ${esc((r.sharptrader_window_seconds||{}).after)} s) is narrower than the rule.`:r.sharptrader_window_covers_rule?" SharpTrader's own window covers the rule.":""))
+    +(r.why?" "+esc(r.why)+".":"")+`</p>`).join("");
+  return `<div class="tiles">
+    ${tile("SharpTrader clock",fmtT(st.local_time),"UTC"+esc(st.utc_offset||"")+" · every time setting uses this clock",1)}
+    ${tile("Firm daily reset",rs?fmtT(rs.next_reset_utc):NA("No reset time in a rules profile"),rs?`in ${num(rs.minutes_to_reset,0)} min · ${fmtLocal(rs.next_reset_firm_local)}`:"no rules profile",1)}
+    ${tile("Next closure deadline",next?fmtT(next.at_utc):NA("No closure rule recorded"),next?esc(next.label)+` · in ${num(next.minutes_remaining,0)} min`:(p?"none computed":"no rules profile"),1)}
+    ${tile("Economic calendar",plural(n.event_count??0,"event","events"),n.event_count?`${esc(n.enabled_count)} enabled`:"empty: news cannot be checked")}
+    ${tile("Weekend holding",wk?(wk.allowed?"allowed":"prohibited"):NA("No weekend rule recorded"),wk?"":"not every firm prohibits it",1)}
+  </div>`
+  +panel("Session connections",live(D.data_time),sessTable(D.sessions||[],false),"connections")
+  +panel("Mandatory closures and deadlines",d.as_of?live(d.as_of):"",table([{h:"Deadline",k:"label"},{h:"Firm time",c:"m",f:r=>fmtLocal(r.at_firm_local)},{h:"SharpTrader time",c:"m",f:r=>fmtLocal(r.at_sharptrader_local)},{h:"Time left (min)",n:1,f:r=>N(r.minutes_remaining,0)},{h:"Stage",f:r=>pill(String(r.stage||"").replace(/_/g," "))},{h:"Affected",f:r=>esc((r.open_positions_affected||[]).concat(r.pending_orders_affected||[]).map(x=>x.id).join(", ")||"none")}],d.deadlines||[],"No deadline can be computed.")
+    +((d.unknown||[]).length?`<div class="body"><p>${pill("UNKNOWN")} Not known:</p><ul>${d.unknown.map(u=>`<li><code>${esc(u.rule)}</code>: ${esc(u.why)}</li>`).join("")}</ul></div>`:"")
+    +((d.notes||[]).length?`<div class="body"><ul>${d.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""),"deadlines")
+  +panel("What the strategies are set to do","on SharpTrader's clock · get_strategy_settings",table([{h:"Strategy",f:r=>esc(short(r.label))},{h:"Trading window",f:r=>r.time_to_start==null?esc((r.trading_intervals||[]).join(", ")||"n/a"):(r.time_to_start==="00:00:00"&&r.time_to_stop==="00:00:00"?"no restriction":esc(r.time_to_start+" to "+r.time_to_stop))},
+     {h:"Automatic close",f:r=>{if(!r.close_on_days)return `<span class="na">no such setting</span>`;const on=Object.entries(r.close_on_days).filter(([,v])=>v).map(([k])=>k);return on.length?esc(on.join(", ")+" at "+r.close_time):"none enabled"}},
+     {h:"Friday close",f:r=>r.close_on_days?(r.close_on_days.FRI?pill("OK"):"off"):`<span class="na">n/a</span>`},{h:"News filter",f:r=>r.use_news_filter?(r.news_action===1?"blocks entries on news":"trades ONLY on news"):"off"}],D.strategies||[],"No strategies."),"schedules")
+  +panel("News restrictions",live(n.read_at),body(`${ruleLines||`<p>${pill(nc.status||"UNKNOWN")} ${esc(((nc.unknown||[])[0]||{}).why||"")}</p>`}
+      <p>SharpTrader's news window: <b>${esc(n.before_seconds)} s before, ${esc(n.after_seconds)} s after</b>. Impact kept: ${[n.include_high&&"high",n.include_medium&&"medium",n.include_low&&"low"].filter(Boolean).join(", ")}. Currencies: ${esc(n.symbols_filter||"all")}.</p>
+      <p>${plural(n.strategies_using_filter??0,"strategy uses","strategies use")} the news filter. ${n.event_count?"":"The event list is empty; SharpTrader says: "+esc(n.hint||"")}</p>`)
+      +(wins.length?table([{h:"Event",c:"w",f:r=>esc(`${r.event} (${r.currency} ${r.impact})`)},{h:"Restricted window",c:"m",f:r=>fmtRange(r.window_start_utc,r.window_end_utc)},{h:"State",f:r=>r.in_window_now?pill("IN WINDOW"):`in ${num(r.minutes_to_window,0)} min`},{h:"Instruments",f:r=>esc((r.symbols_affected||[]).join(", ")||"none")},{h:"Open positions",f:r=>esc((r.positions_affected||[]).join(", ")||"none")}],wins)
+        :table([{h:"Time",c:"m",f:r=>fmtT(r.time)},{h:"Currency",k:"currency"},{h:"Impact",k:"impact"},{h:"Event",k:"title",c:"w"},{h:"Enabled",f:r=>r.enabled?"yes":"no"}],n.events||[],"No events loaded, so no restricted window can be shown.")),"news")
+  +panel("Weekend and overnight holding",p?"from the rules profile":"no rules profile",body((p?holdLine("weekend_holding_allowed","Weekend holding")+holdLine("overnight_holding_allowed","Overnight holding")
+        :`<p>${pill("UNKNOWN")} No weekend rule is recorded. Some firms prohibit weekend holding, others allow it, and deadlines differ: nothing is assumed here.</p>`)
+      +`<p>${fri.length?"Friday close configured on: "+esc(fri.join(", "))+".":"No strategy on this session has a Friday close configured."}${oth.length?" Other automatic closes: "+esc(oth.join("; "))+".":""}</p>`),"weekend")};
+
+const CHECKS=["Is the instrument permitted?","Is the account currently allowed to trade?","Is the order size permitted?","Is leverage sufficient?","Is the stop-loss appropriate?","What is the maximum expected loss?","Could the trade violate the daily drawdown limit?","Could it violate the overall drawdown limit?","Would it exceed maximum exposure?","Does it conflict with news restrictions?","Does it conflict with holding-time restrictions?","Does it conflict with any strategy-specific prohibitions?","Are quote and trade sessions healthy?","Is the current spread acceptable?","Are there other correlated positions increasing total risk?"];
+V.preflight=()=>{const ev=((D.preflight||{}).evaluations||[]);
+  const one=e=>{const t=e.trade||{},c=e.counts||{};return panel(e.trade?`${t.side} ${t.volume_lots??"?"} lots ${t.symbol}`:"Proposed trade",`entry ${esc(t.entry_price??"market")} · stop ${esc(t.stop_loss_price??"none")} · checked ${fmtT(e.as_of)}`,
+    body(`<p>${pill(e.verdict)} ${esc(e.meaning||"")}</p><p>${["PASS","WARN","BLOCK","UNKNOWN"].map(k=>`${c[k]||0} ${k.toLowerCase()}`).join(" · ")}. No order was sent.</p>`)+table([{h:"#",k:"n",n:1},{h:"Check",k:"check"},{h:"Result",f:r=>pill(r.status)},{h:"Detail",k:"detail",c:"w"}],e.checks||[]))};
+  return `<div class="note info">A preflight checks one proposed order against the firm's rules and the loss allowance. <b>APPROVED FOR CONSIDERATION means the trade passed compliance checks; it is not permission to execute.</b> No order is ever sent from here.</div>`
+   +(ev.length?ev.map(one).join(""):panel("Proposed trade checks","none evaluated",`<div class="empty">No proposed trade has been evaluated. Describe one (instrument, side, size, entry, stop, expected holding time) and ask for a preflight. Without a rules profile the verdict would be UNKNOWN — INSUFFICIENT DATA.</div>`,"preflight-empty"))
+   +panel("The fifteen checks","run for every proposed order",body(`<ol class="steps">${CHECKS.map(c=>`<li>${esc(c)}</li>`).join("")}</ol><p>Verdicts: ${["APPROVED FOR CONSIDERATION","WARNING — MANUAL REVIEW REQUIRED","BLOCKED — RULE VIOLATION","UNKNOWN — INSUFFICIENT DATA"].map(pill).join(" ")}</p>`),"checks")};
+
+function hourChart(arr){if(!arr||!arr.some(Boolean))return `<div class="empty">No trades opened in this period.</div>`;
+  const W=720,H=170,L=30,R=8,T=10,B=24,max=Math.max(...arr),bw=(W-L-R)/24,y=v=>T+(H-T-B)*(1-v/max);
+  let g=[0,max].map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--fg-3)" font-family="var(--mono)">${t}</text>`).join("");
+  g+=arr.map((v,i)=>{const h=y(0)-y(v);return (v?`<path d="M${L+i*bw+1} ${y(0)} v${-Math.max(h-4,0)} q0 -4 4 -4 h${bw-10} q4 0 4 4 v${Math.max(h-4,0)} z" fill="var(--series)"/>`:"")
+    +`<rect x="${L+i*bw}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent" data-tip="${String(i).padStart(2,"0")}:00 UTC&#10;${v} trades opened"/>`
+    +(i%3===0?`<text x="${L+i*bw+bw/2}" y="${H-7}" text-anchor="middle" font-size="11" fill="var(--fg-3)" font-family="var(--mono)">${String(i).padStart(2,"0")}</text>`:"")}).join("");
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Trades opened by hour, UTC">${g}</svg></div>`}
+const pnlBars=(rows,label)=>{if(!rows||!rows.length)return `<div class="empty">No closed trades yet.</div>`;const max=Math.max(...rows.map(r=>Math.abs(r.net)),1e-9);
+  return `<div class="body"><div class="bars">${rows.map(r=>{const w=Math.abs(r.net)/max*50;return `<div class="bar dv"><span>${esc(label(r))}</span><span class="track2"><i style="${r.net>=0?"left:50%":"right:50%"};width:${w}%"></i></span><span class="val">${money(r.net)}</span></div>`}).join("")}</div></div>`};
+V.progress=()=>{const pr=D.progress,pf=D.performance||{},fw=pf.flow_week||{},tg=pr&&pr.profit_target,td=pr&&pr.trading_days,dl=pr&&pr.evaluation_deadline;
+  const why="No rules profile: the target, the trading-day definition and the deadline come from the firm's rules";
+  const ok=x=>x&&x.status==="COMPUTED",st=(pr&&pr.statistics)||null,rb=pr&&pr.risk_budget,pace=pr&&pr.pace_illustration;
+  const challenge=!pr?"":
+    panel("Consistency","from the rules profile",table([{h:"Rule",f:r=>esc(r.id||"—")},{h:"Type",f:r=>esc(ident(r.type||"")||"—")},{h:"Threshold",n:1,f:r=>r.threshold_percent!=null?esc(r.threshold_percent)+"%":NA("No threshold")},
+        {h:"Measured",n:1,f:r=>{const m=r.best_day_share_percent??r.largest_trade_share_percent;return m!=null?num(m,1)+"%":NA(r.why||"Not evaluable yet")}},{h:"Status",f:r=>pill(String(r.status||"UNKNOWN").replace(/_/g," "))},
+        {h:"Detail",c:"w",f:r=>esc(r.why||(r.best_day?`Best day ${r.best_day}: ${num(r.best_day_profit)}. Total profit at which that day fits the rule: ${num(r.total_profit_needed_to_comply)}.`:""))}],pr.consistency||[],"No consistency rule applies to this challenge (see the Prop Firm Rules tab)."),"consistency")
+    +`<div class="grid2">${panel("Result by firm trading day",plural((pr.daily_pnl||[]).length,"day","days")+" with closed trades",pnlBars(pr.daily_pnl,r=>`${r.day} · ${plural(r.trades,"trade","trades")}`),"daily-pnl")}
+       ${panel("Result by week","firm trading days by ISO week",pnlBars(pr.weekly_pnl,r=>`${r.week} · ${plural(r.trades,"trade","trades")}`),"weekly-pnl")}</div>`
+    +(st?panel("Challenge statistics","closed trades on this account since the challenge start",table([{h:"Trades",k:"trades",n:1},{h:"Win rate %",n:1,f:r=>N(r.win_rate_percent,1)},{h:"Net",n:1,f:r=>money(r.net_profit)},{h:"Profit factor",n:1,f:r=>N(r.profit_factor,2)},{h:"Avg win",n:1,f:r=>N(r.average_win,2)},{h:"Avg loss",n:1,f:r=>N(r.average_loss,2)},{h:"Risk/reward",n:1,f:r=>N(r.risk_reward_ratio,2)},{h:"Expectancy / trade",n:1,f:r=>N(r.expectancy_per_trade,2)},{h:"Largest loss",n:1,f:r=>N(r.largest_loss,2)},{h:"Max drawdown (closed balance)",n:1,f:r=>N(r.max_drawdown_closed_balance,2)}],[st])
+        +(st.max_drawdown_note?body(`<p>${esc(st.max_drawdown_note)}</p>`):""),"challenge-stats"):"")
+    +panel("Contribution by strategy","closed trades",table([{h:"Strategy",f:r=>esc(short(r.strategy))},{h:"Trades",k:"trades",n:1},{h:"Win rate %",n:1,f:r=>N(r.win_rate_percent,1)},{h:"Net",n:1,f:r=>money(r.net_profit)},{h:"Profit factor",n:1,f:r=>N(r.profit_factor,2)},{h:"Avg win",n:1,f:r=>N(r.average_win,2)},{h:"Avg loss",n:1,f:r=>N(r.average_loss,2)},{h:"Largest loss",n:1,f:r=>N(r.largest_loss,2)}],pr.by_strategy||[],"No closed trades yet."),"by-strategy-progress")
+    +panel("Losses against the daily allowance","descriptive, not a forecast",body((ok(rb)?`<p>Average loss is <b>${num(rb.average_loss_percent_of_daily_limit,1)}%</b> of the daily loss limit (${num(rb.daily_loss_limit_amount)}); the largest loss was ${num(rb.largest_loss_percent_of_daily_limit,1)}% and the worst day ${num(rb.worst_day_percent_of_daily_limit,1)}%. ${rb.average_losses_that_fit_in_daily_limit!=null?esc(rb.average_losses_that_fit_in_daily_limit)+" average losses fit inside one day's limit.":""}</p><p>${esc(rb.note||"")}</p>`:`<p>${pill("UNKNOWN")} Needs the daily loss limit and at least one closed trade.</p>`)
+      +(pace?`<p>Average net result per trading day so far: <b>${num(pace.average_net_per_trading_day)}</b>. At that average the remaining target equals ${num(pace.trading_days_at_that_average,1)} trading days. ${esc(pace.note||"")}</p>`:"")
+      +((pr.notes||[]).length?`<ul>${pr.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")
+      +((pr.data_gaps||[]).length?`<p>${pill("UNKNOWN")} Data gaps: ${esc(pr.data_gaps.map(x=>String(x).replace(/_/g," ")).join("; "))}.</p>`:"")),"risk-budget");
+  return `<div class="tiles">
+    ${tile("Profit target",ok(tg)?num(tg.target_amount):NA(why),ok(tg)?`balance to reach ${num(tg.target_balance)}`:"no rules profile")}
+    ${tile("Profit achieved",ok(tg)?money(tg.achieved_closed):NA(why),ok(tg)?num(tg.progress_percent,1)+"% of target · closed trades":"needs the starting balance")}
+    ${tile("Remaining profit required",ok(tg)?num(tg.remaining):NA(why),ok(tg)&&tg.open_positions?plural(tg.open_positions,"position","positions")+" still open":"")}
+    ${tile("Trading days",ok(td)?`${td.completed} / ${td.required}`:NA(why),ok(td)?`${td.remaining} to go · ${esc(ident(td.definition||""))}`:"counted in the firm's day")}
+    ${tile("Evaluation deadline",ok(dl)?fmtT(dl.deadline_utc):dl&&dl.status==="NOT_APPLICABLE"?"none":NA(why),ok(dl)?num(dl.days_remaining,1)+" days left":"",1)}
+  </div>`
+  +(ok(tg)&&tg.note?`<div class="note info">${esc(tg.note)}</div>`:"")
+  +challenge
+  +`<div class="note info">${pr?"The panels below are <b>SharpTrader's own statistics for session "+esc((D.account||{}).session||"")+"</b>, on SharpTrader's clock. The challenge figures above are computed for the firm's trading day."
+      :"The figures below are <b>strategy performance on session "+esc((D.account||{}).session||"")+"</b>, read from SharpTrader. They are separate from rule compliance and are not challenge progress: no starting balance, target or firm trading day is known."} ${esc(pf.note||"")}</div>`
+  +panel("Performance",live(pf.read_at)+" · get_performance",table([{h:"Period",k:"label"},{h:"From",c:"m",f:r=>r.from?fmtT(r.from):"start of data"},{h:"Trades",k:"trades",n:1},{h:"Win rate %",n:1,f:r=>N(r.win_rate,2)},{h:"Net PnL",n:1,f:r=>money(r.net)},{h:"Profit factor",n:1,f:r=>N(r.profit_factor,2)},{h:"Avg win",n:1,f:r=>N(r.avg_win,2)},{h:"Avg loss",n:1,f:r=>N(r.avg_loss,2)},{h:"Risk/reward",n:1,f:r=>r.avg_loss?N(r.avg_win/Math.abs(r.avg_loss),2):NA()},{h:"Largest loss",n:1,f:r=>N(r.largest_loss,2)},{h:"Max drawdown (closed)",n:1,f:r=>N(r.max_dd_closed,2)}],pf.periods||[],"No performance saved."),"performance")
+  +`<div class="grid2">${panel("Holding time this week",`${esc(fw.trades??0)} trades · get_flow_profile`,body(`<div class="bars">${[["within 10 s",fw.under_10s],["within 60 s",fw.under_60s],["within 5 min",fw.under_5min],["within 1 h",fw.under_1h]].map(([l,v])=>`<div class="bar"><span>${l}</span><span class="track"><span style="width:${Math.max(0,Math.min(100,v||0))}%"></span></span><span class="val">${num(v,1)}%</span></div>`).join("")}</div>
+      <p>Median <b>${num(fw.hold_median,0)} s</b>, 10th percentile ${num(fw.hold_p10,0)} s, 90th percentile ${num(fw.hold_p90,0)} s. Buys ${num(fw.buy_percent,1)}% of trades. Active days: ${esc(fw.active_days??0)}.</p>
+      <p>Firms that set a minimum holding time compare against figures like these.</p>`),"holding")}
+    ${panel("Trades opened by hour","this week · hours in UTC",hourChart(fw.opens_by_hour),"by-hour")}</div>`
+  +panel("By instrument","all orders in the database",table([{h:"Instrument",k:"symbol"},{h:"Trades",k:"trades",n:1},{h:"Net PnL",n:1,f:r=>money(r.net)}],pf.by_symbol_all||[],"None."),"by-symbol")};
+
+V.reports=()=>{const rs=D.reports||[],done=rs.filter(r=>r.status==="GENERATED"),todo=rs.filter(r=>r.status!=="GENERATED");
+  return done.map(r=>panel(r.title||r.type,`${esc(r.period||"")} · generated ${fmtT(r.generated_at)}`,r.sections.map(s=>`<div class="body"><h3>${esc(s.title)}</h3><ul>${s.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>`).join(""),"report-"+r.id)).join("")
+   +panel("Recurring reports","daily, Friday, weekly, monthly",table([{h:"Report",k:"type"},{h:"State",f:r=>pill(r.status)},{h:"Why",k:"why",c:"w"}],todo,"All report types have been generated."),"reports-pending")
+   +`<div class="note info">Daily, weekly and monthly periods follow the prop firm's own trading day and reset time, which come from the rules profile.</div>`};
+
+V.alerts=()=>{const al=active(),c=(D.alerts||{}).counts||{};
+  return `<div class="tiles">${["CRITICAL","HIGH RISK","WARNING","UNKNOWN","INFO"].map(k=>tile(k,c[k]||0,k==="UNKNOWN"?"data or rule gaps, never dropped":"")).join("")}</div>`
+   +panel("Critical and high risk",`${al.filter(a=>SEV[a.category]>=4).length}`,alertList(al.filter(a=>SEV[a.category]>=4),"None."),"alerts-high")
+   +panel("Warnings",`${al.filter(a=>a.category==="WARNING").length}`,alertList(al.filter(a=>a.category==="WARNING"),"None."),"alerts-warn")
+   +panel("Unknown: could not be evaluated",`${al.filter(a=>a.category==="UNKNOWN").length}`,alertList(al.filter(a=>a.category==="UNKNOWN"),"None."),"alerts-unknown")
+   +panel("Information",`${al.filter(a=>a.category==="INFO").length}`,alertList(al.filter(a=>a.category==="INFO"),"None."),"alerts-info")
+   +panel("Historical incidents",`${((D.alerts||{}).history||[]).length} resolved`,alertList((D.alerts||{}).history||[],(D.alerts||{}).history_note||"No resolved alerts yet."),"alerts-history")};
+
+V.automation=()=>{const a=D.automation||{};
+  return `<div class="note ${a.operational?"info":"crit"}"><b>${a.operational?"Scheduled monitoring is registered.":"Scheduling is not operational."}</b> ${esc(a.summary||"")} This page shows the last saved snapshot; it does not watch the account.</div>`
+   +`<div class="tiles">${(a.scheduler||[]).map(s=>tile(s.k,esc(s.v),esc(s.d||""),1)).join("")}</div>`
+   +panel("Monitoring tasks",`${(a.tasks||[]).filter(t=>t.status==="ACTIVE").length} of ${(a.tasks||[]).length} registered`,table([{h:"Monitoring task",k:"task"},{h:"Proposed",k:"proposed"},{h:"With scheduled tasks",k:"scheduler"},{h:"Skill",k:"skill",c:"m"},{h:"Status",f:r=>pill(r.status)},{h:"Waiting for",k:"blocked_by",c:"w"}],a.tasks||[],"No tasks defined."),"tasks")
+   +panel("Execution history",`${(a.runs||[]).length} run(s) saved`,table([{h:"Time",c:"m",f:r=>fmtT(r.at)},{h:"Run",k:"task"},{h:"Status",f:r=>pill(r.status)},{h:"Result",k:"summary",c:"w"}],a.runs||[],"No runs saved."),"runs")
+   +panel("What needs an independent monitor","not installed",body(`<ul>${(a.independent_monitor||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`),"monitor")
+   +panel("SharpTrader MCP capability matrix","read tools inspected "+fmtT(D.data_time),table([{h:"Need",k:"need"},{h:"Tool",k:"tool",c:"m"},{h:"Coverage",f:r=>pill(r.coverage)},{h:"Note",k:"note",c:"w"}],a.capabilities||[],"Not saved.")
+     +body(`<p>Read-only tools that would close the gaps (proposals, none exists): ${(a.proposed_tools||[]).map(t=>`<code>${esc(t)}</code>`).join(" ")}</p>`),"capabilities")};
+
+/* ---------- render ---------- */
+function render(){
+  const n=D?active().filter(a=>SEV[a.category]>=4).length:0;
+  $("nav").innerHTML=TABS.map(([k,l])=>`<button role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${k===tab}">${l}${k==="alerts"&&n?`<span class="cnt">${n}</span>`:""}</button>`).join("");
+  const b=$("banner");if(ERR){b.hidden=false;b.textContent=ERR}else b.hidden=true;
+  if(!D){$("view").innerHTML=ERR?"":`<div class="panel"><div class="empty">Loading saved data…</div></div>`;return}
+  const m=Math.round((Date.now()-new Date(D.data_time))/60000);
+  $("freshText").innerHTML=`SharpTrader read ${fmtT(D.data_time)} · ${pill(m<=75?"FRESH":m<=240?"AGEING":"STALE")} ${esc(ago(D.data_time))} · ${esc(D.generated_by||"")}`;
+  $("view").innerHTML=V[tab]()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(!t)return;tab=t.dataset.tab;try{history.replaceState(null,"","#"+tab)}catch(_){location.hash=tab}render();window.scrollTo(0,0)});
+const tip=$("tip");document.addEventListener("mousemove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(!t){tip.hidden=true;return}tip.hidden=false;tip.innerHTML=esc(t.dataset.tip).replace(/\n/g,"<br>");tip.style.left=Math.min(e.clientX+12,innerWidth-270)+"px";tip.style.top=(e.clientY+14)+"px"});
+function route(){const h=location.hash.slice(1);if(V[h])tab=h}
+addEventListener("hashchange",()=>{route();render()});route();render();
+fetch("data/control-center.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(j=>{D=j;render()})
+  .catch(e=>{ERR="The saved data file could not be read ("+e.message+"). Reload the page to try again.";render()});
+</script>
+</body>
+</html>
