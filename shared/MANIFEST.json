@@ -1,0 +1,31 @@
+{
+ "files": {
+  "references": {
+   "automation-schedule.md": "4000c944dafe6319c7afe8adf4eebb3800dd848a795cc77ed891725cb3d5aa89",
+   "compliance-report-templates.md": "0a7f7acea6999f72569399819673ce261ecc900985fb1a2cb6533f16982e2baa",
+   "control-center-data.md": "d47c2fb237ddd44fc7fca2af8df4fe50df6d518dff74980aea8f32794b42919a",
+   "example-profile.synthetic.json": "14fc0be26404d58370ca32d9df8c6d9ed2b89dd54af2270308c39c3d1e4cd773",
+   "examples/context.synthetic.json": "bb368c86f65f2516bdbf11de3fa43a45969afde59577539f42ae855e596511dc",
+   "examples/history.synthetic.json": "3903b3498625ad219fede36f1c46821d3e4559f8fe133bb86036d05206fcf8fa",
+   "examples/news-events.synthetic.json": "673e3e0edc50c459372815e21b9919e3c1367539164ed90a478a01652028ebea",
+   "examples/settings-facts.synthetic.json": "a5e2142bcde60fada53ba2f6132d5fbc9ec15bd3cf5b1519fb4ab52f5ec65c2a",
+   "examples/state.synthetic.json": "6e04f5c3df42978591e96fd696206e85c1e8f573c113141190d38026b8cba6e8",
+   "examples/trade.synthetic.json": "8e2429f33440ec49b6f922824cf49c1f8aa0a67f61c5244c20be6921e0a60086",
+   "mcp-tool-mapping.md": "d3ea1f770d61d4368c594ccda8a1995954553d18b0607912fb7f96bc2a92c3d4",
+   "news-restrictions.md": "94f34529b5459f9f483fcca57c2d2981e136986b9220aea50f9630b28490d94d",
+   "prop-firm-rules.schema.json": "e4356d51d0fddbc94a16aff9bd4ddece70271ee85cb76086da87f33cffdfebf2",
+   "risk-calculation-methods.md": "4dac99e77b2b7632964cdec0e9b73fc38ad241abf578d83a036dde28cc5bb66a",
+   "rules-profile.template.json": "a2a422267bb62ffba086f50f5014796e838c0dd351c2eb7023cbe6f7c99bc6cf",
+   "rules-schema.md": "933a2caeb4c00b38616009ffb728f2fed46d22fbfe4c490c4471f49f2350fb9a",
+   "safety-and-execution-rules.md": "af3bc67ea35baf07299e402cdce90acd7208e6e90ba21c5c628959382bda1b2c",
+   "strategy-classification.md": "99ce9651d18d36b84403409b8639efa05f9f98d8a55fe32e2c9cb680dccc13e1",
+   "timezone-handling.md": "e83570d8cf233f71d8b8a828223205fd31d958840174f3d85da2ce58f279c95c",
+   "weekend-restrictions.md": "4040d9500a32739303a78ac0f467e4987cdae14c81968c4e06192cb16ce558a9"
+  },
+  "scripts": {
+   "propfirm_engine.py": "2c4c8da1b3b68006ea0909b66ed1c43824b2f00694f498063b8bd70fb6c3cf08"
+  }
+ },
+ "ground_rules_sha256": "3469eb866aa8b5dbb5e12030f86c87fa875dd45aa4ff77c30383425299d4a286",
+ "note": "Written by tools/sync_shared.py. Edit files in shared/, never the copies in skills/."
+}
