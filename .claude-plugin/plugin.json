@@ -1,0 +1,17 @@
+{
+  "name": "sharptrader-prop-firm-challenge-manager",
+  "version": "1.0.0",
+  "description": "Eight coordinated read-only skills that keep a prop firm challenge traded through SharpTrader inside the firm's rules: verified rules profiles, settings validation, drawdown and exposure monitoring, session and weekend deadlines, trade preflight, progress tracking, reports and alerts.",
+  "keywords": [
+    "sharptrader",
+    "prop firm",
+    "challenge",
+    "compliance",
+    "drawdown",
+    "risk",
+    "trading"
+  ],
+  "author": {
+    "name": "BJF Trading Group"
+  }
+}
