@@ -1,0 +1,17 @@
+{
+  "symbol": "XAUUSD",
+  "side": "BUY",
+  "volume_lots": 0.5,
+  "order_type": "MARKET",
+  "entry_price": 3664.5,
+  "stop_loss_price": 3654.5,
+  "stop_kind": "broker",
+  "value_per_price_unit": 50.0,
+  "expected_hold_seconds": 3600,
+  "strategy_categories": [
+    "discretionary"
+  ],
+  "session": "PropAcct",
+  "asset_class": "metals",
+  "notional_account_currency": 183225.0
+}

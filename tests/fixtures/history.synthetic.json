@@ -1,0 +1,71 @@
+{
+  "complete_since_start": true,
+  "closed_orders": [
+    {
+      "session": "PropAcct",
+      "strategy": "s-a",
+      "symbol": "XAUUSD",
+      "openTime": "2026-11-30T09:00:00+00:00",
+      "closeTime": "2026-11-30T10:00:00+00:00",
+      "profit": 500.0,
+      "commission": 0.0,
+      "swap": 0.0,
+      "volume": 1
+    },
+    {
+      "session": "PropAcct",
+      "strategy": "s-a",
+      "symbol": "XAUUSD",
+      "openTime": "2026-12-01T14:00:00+00:00",
+      "closeTime": "2026-12-01T15:00:00+00:00",
+      "profit": -300.0,
+      "commission": 0.0,
+      "swap": 0.0,
+      "volume": 1
+    },
+    {
+      "session": "PropAcct",
+      "strategy": "s-b",
+      "symbol": "EURUSD",
+      "openTime": "2026-12-02T08:00:00+00:00",
+      "closeTime": "2026-12-02T09:00:00+00:00",
+      "profit": 205.0,
+      "commission": -5.0,
+      "swap": 0.0,
+      "volume": 1
+    },
+    {
+      "session": "PropAcct",
+      "strategy": "s-b",
+      "symbol": "EURUSD",
+      "openTime": "2026-12-02T17:00:00+00:00",
+      "closeTime": "2026-12-02T18:00:00+00:00",
+      "profit": -150.0,
+      "commission": 0.0,
+      "swap": 0.0,
+      "volume": 1
+    },
+    {
+      "session": "OtherAcct",
+      "strategy": "x",
+      "symbol": "EURUSD",
+      "openTime": "2026-12-02T08:00:00+00:00",
+      "closeTime": "2026-12-02T09:00:00+00:00",
+      "profit": 9999.0,
+      "commission": 0.0,
+      "swap": 0.0,
+      "volume": 1
+    },
+    {
+      "session": "PropAcct",
+      "strategy": "old",
+      "symbol": "EURUSD",
+      "openTime": "2026-11-20T08:00:00+00:00",
+      "closeTime": "2026-11-20T09:00:00+00:00",
+      "profit": 7777.0,
+      "commission": 0.0,
+      "swap": 0.0,
+      "volume": 1
+    }
+  ]
+}

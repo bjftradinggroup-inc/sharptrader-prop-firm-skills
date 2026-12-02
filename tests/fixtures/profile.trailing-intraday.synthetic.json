@@ -1,0 +1,504 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "fixture-trailing-intraday-50k",
+  "profile_version": 1,
+  "supersedes_profile_version": null,
+  "prop_firm": "TEST FIXTURE FIRM (synthetic - not a real firm)",
+  "challenge_type": "One-step trailing (synthetic)",
+  "phase": "evaluation_1",
+  "account_variant": null,
+  "platform": "cTrader",
+  "account_id": "****0001",
+  "sharptrader_sessions": [
+    "PropAcct"
+  ],
+  "account_currency": "USD",
+  "challenge_started_at": "2026-11-23T00:00:00+01:00",
+  "rules_verified_at": "2026-12-01",
+  "next_rule_review_due": "2026-12-08",
+  "official_sources": [
+    {
+      "id": "s1",
+      "url": "https://example.invalid/rules",
+      "title": "Synthetic rules page",
+      "type": "rules_page",
+      "document_version": null,
+      "published_or_updated": null,
+      "retrieved_at": "2026-12-01T10:00:00Z",
+      "content_sha256": null,
+      "official": true
+    }
+  ],
+  "instrument_currency_map": {
+    "US30": [
+      "USD"
+    ]
+  },
+  "starting_balance": {
+    "value": 50000,
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "profit_target": {
+    "value": {
+      "amount": 10,
+      "unit": "percent",
+      "percent_of": "starting_balance",
+      "requires_positions_closed": true
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "daily_loss_limit": {
+    "value": {
+      "amount": 1500,
+      "unit": "currency"
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "daily_loss_method": {
+    "value": {
+      "reference": "day_start_balance",
+      "measured_on": "equity"
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "daily_reset_time": {
+    "value": "17:00",
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "daily_reset_timezone": {
+    "value": "America/New_York",
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "maximum_loss_limit": {
+    "value": {
+      "amount": 6,
+      "unit": "percent",
+      "percent_of": "starting_balance"
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "drawdown_type": {
+    "value": "trailing_intraday_equity",
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "maximum_loss_method": {
+    "value": {
+      "measured_on": "equity",
+      "trailing_lock": {
+        "type": "at_starting_balance"
+      }
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "floating_pnl_treatment": {
+    "value": {
+      "daily_loss": "included",
+      "max_loss": "included",
+      "profit_target": "closed_only"
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "minimum_trading_days": {
+    "value": {
+      "count": 4,
+      "definition": "day_with_trade_opened"
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "maximum_evaluation_duration": {
+    "value": {
+      "days": null,
+      "unlimited": true
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "evaluation_deadline": {
+    "value": null,
+    "status": "NOT_APPLICABLE",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": null,
+    "note": null
+  },
+  "maximum_position_size": {
+    "value": {
+      "max_lots_per_order": 5,
+      "max_total_lots": 10,
+      "per_symbol": {}
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "maximum_leverage": {
+    "value": {
+      "default": 100,
+      "by_asset_class": {
+        "metals": 30
+      }
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "maximum_risk_per_trade": {
+    "value": null,
+    "status": "UNVERIFIED",
+    "unverified_reason": "NOT_FOUND",
+    "source_ids": [],
+    "source_locator": null,
+    "verified_at": null,
+    "note": null
+  },
+  "maximum_open_positions": {
+    "value": null,
+    "status": "UNVERIFIED",
+    "unverified_reason": "NOT_FOUND",
+    "source_ids": [],
+    "source_locator": null,
+    "verified_at": null,
+    "note": null
+  },
+  "stop_loss_requirement": {
+    "value": {
+      "required": false,
+      "must_be_at_broker": null
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "minimum_holding_time": {
+    "value": null,
+    "status": "UNVERIFIED",
+    "unverified_reason": "NOT_FOUND",
+    "source_ids": [],
+    "source_locator": null,
+    "verified_at": null,
+    "note": null
+  },
+  "weekend_holding_allowed": {
+    "value": {
+      "allowed": true,
+      "close_deadline": null
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "overnight_holding_allowed": {
+    "value": {
+      "allowed": true,
+      "close_deadline": null
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "instrument_restrictions": {
+    "value": {
+      "mode": "blocklist",
+      "symbols": [
+        "BTCUSD"
+      ],
+      "asset_classes": []
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "expert_advisor_rules": {
+    "value": {
+      "allowed": true,
+      "conditions": null
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "arbitrage_latency_rules": {
+    "value": {
+      "policy": "prohibited",
+      "text": null
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "copy_trading_rules": {
+    "value": null,
+    "status": "UNVERIFIED",
+    "unverified_reason": "NOT_FOUND",
+    "source_ids": [],
+    "source_locator": null,
+    "verified_at": null,
+    "note": null
+  },
+  "hedging_rules": {
+    "value": {
+      "same_account": "allowed",
+      "across_accounts": "prohibited",
+      "across_firms": "prohibited"
+    },
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": "2026-12-01",
+    "note": null
+  },
+  "inactivity_rule": {
+    "value": null,
+    "status": "UNVERIFIED",
+    "unverified_reason": "NOT_FOUND",
+    "source_ids": [],
+    "source_locator": null,
+    "verified_at": null,
+    "note": null
+  },
+  "payout_rules": {
+    "value": null,
+    "status": "NOT_APPLICABLE",
+    "unverified_reason": null,
+    "source_ids": [
+      "s1"
+    ],
+    "source_locator": null,
+    "verified_at": null,
+    "note": null
+  },
+  "funded_account_differences": {
+    "value": null,
+    "status": "UNVERIFIED",
+    "unverified_reason": "NOT_FOUND",
+    "source_ids": [],
+    "source_locator": null,
+    "verified_at": null,
+    "note": null
+  },
+  "news_trading_rules": [
+    {
+      "id": "n1",
+      "status": "VERIFIED",
+      "unverified_reason": null,
+      "source_ids": [
+        "s1"
+      ],
+      "verified_at": "2026-12-01",
+      "note": null,
+      "restricted": false
+    }
+  ],
+  "mandatory_close_times": [
+    {
+      "id": "none",
+      "status": "NOT_APPLICABLE",
+      "unverified_reason": null,
+      "source_ids": [
+        "s1"
+      ],
+      "verified_at": null,
+      "note": "synthetic: the firm states it has none"
+    }
+  ],
+  "trading_session_restrictions": [
+    {
+      "id": "none",
+      "status": "NOT_APPLICABLE",
+      "unverified_reason": null,
+      "source_ids": [
+        "s1"
+      ],
+      "verified_at": null,
+      "note": "synthetic: the firm states it has none"
+    }
+  ],
+  "restricted_strategies": [
+    {
+      "id": "r1",
+      "status": "VERIFIED",
+      "unverified_reason": null,
+      "source_ids": [
+        "s1"
+      ],
+      "verified_at": "2026-12-01",
+      "note": null,
+      "category": "latency_arbitrage",
+      "policy": "prohibited",
+      "conditions": null
+    },
+    {
+      "id": "r2",
+      "status": "VERIFIED",
+      "unverified_reason": null,
+      "source_ids": [
+        "s1"
+      ],
+      "verified_at": "2026-12-01",
+      "note": null,
+      "category": "martingale",
+      "policy": "conditional",
+      "conditions": "max 3 steps"
+    },
+    {
+      "id": "r3",
+      "status": "VERIFIED",
+      "unverified_reason": null,
+      "source_ids": [
+        "s1"
+      ],
+      "verified_at": "2026-12-01",
+      "note": null,
+      "category": "cross_account_hedging",
+      "policy": "prohibited",
+      "conditions": null
+    }
+  ],
+  "consistency_rules": [
+    {
+      "id": "c1",
+      "status": "VERIFIED",
+      "unverified_reason": null,
+      "source_ids": [
+        "s1"
+      ],
+      "verified_at": "2026-12-01",
+      "note": null,
+      "type": "max_best_day_profit_share",
+      "threshold_percent": 40,
+      "evaluated_at": "phase_completion"
+    }
+  ],
+  "other_rules": [],
+  "unverified_items": [],
+  "change_log": []
+}
