@@ -1,0 +1,2526 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-04T20:10:00+00:00",
+ "generated_by": "EXAMPLE DATA · not a real account",
+ "mode": "READ-ONLY",
+ "data_time": "2026-12-04T20:10:00+00:00",
+ "engine_version": "1.0.0",
+ "sharptrader": {
+  "version": "example",
+  "local_time": "2026-12-04T20:10:00+00:00",
+  "utc_offset": "+00:00",
+  "time_zone_label": "UTC",
+  "allowed": {
+   "read": true
+  }
+ },
+ "account": {
+  "linked": true,
+  "session": "PropAcct",
+  "label": "PropAcct (example)",
+  "status": "example"
+ },
+ "profile": {
+  "schema_version": "1.0",
+  "profile_id": "example-firm-2step-100k-p1",
+  "profile_version": 1,
+  "supersedes_profile_version": null,
+  "prop_firm": "Example Prop Firm",
+  "challenge_type": "Two-step 100k",
+  "phase": "evaluation_1",
+  "account_variant": null,
+  "platform": "cTrader",
+  "account_id": "****0001",
+  "sharptrader_sessions": [
+   "PropAcct"
+  ],
+  "account_currency": "USD",
+  "challenge_started_at": "2026-11-23T00:00:00+01:00",
+  "rules_verified_at": "2026-12-01",
+  "next_rule_review_due": "2026-12-08",
+  "official_sources": [
+   {
+    "id": "s1",
+    "url": "https://example.invalid/rules",
+    "title": "Trading rules (example)",
+    "type": "rules_page",
+    "document_version": null,
+    "published_or_updated": null,
+    "retrieved_at": "2026-12-01T10:00:00Z",
+    "content_sha256": null,
+    "official": true
+   }
+  ],
+  "instrument_currency_map": {
+   "US30": [
+    "USD"
+   ]
+  },
+  "starting_balance": {
+   "value": 100000,
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "profit_target": {
+   "value": {
+    "amount": 10,
+    "unit": "percent",
+    "percent_of": "starting_balance",
+    "requires_positions_closed": true
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "daily_loss_limit": {
+   "value": {
+    "amount": 5,
+    "unit": "percent",
+    "percent_of": "starting_balance"
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "daily_loss_method": {
+   "value": {
+    "reference": "day_start_balance",
+    "measured_on": "equity",
+    "breach_when": "at_or_below"
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "daily_reset_time": {
+   "value": "00:00",
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "daily_reset_timezone": {
+   "value": "Europe/Prague",
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "maximum_loss_limit": {
+   "value": {
+    "amount": 10,
+    "unit": "percent",
+    "percent_of": "starting_balance"
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "drawdown_type": {
+   "value": "static",
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "maximum_loss_method": {
+   "value": {
+    "measured_on": "equity",
+    "trailing_lock": {
+     "type": "none"
+    },
+    "breach_when": "at_or_below"
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "floating_pnl_treatment": {
+   "value": {
+    "daily_loss": "included",
+    "max_loss": "included",
+    "profit_target": "closed_only"
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "minimum_trading_days": {
+   "value": {
+    "count": 4,
+    "definition": "day_with_trade_opened"
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "maximum_evaluation_duration": {
+   "value": {
+    "days": null,
+    "unlimited": true
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "evaluation_deadline": {
+   "value": null,
+   "status": "NOT_APPLICABLE",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": null,
+   "note": null
+  },
+  "maximum_position_size": {
+   "value": {
+    "max_lots_per_order": 5,
+    "max_total_lots": 10,
+    "per_symbol": {}
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "maximum_leverage": {
+   "value": {
+    "default": 100,
+    "by_asset_class": {
+     "metals": 30
+    }
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "maximum_risk_per_trade": {
+   "value": null,
+   "status": "UNVERIFIED",
+   "unverified_reason": "NOT_FOUND",
+   "source_ids": [],
+   "source_locator": null,
+   "verified_at": null,
+   "note": null
+  },
+  "maximum_open_positions": {
+   "value": null,
+   "status": "UNVERIFIED",
+   "unverified_reason": "NOT_FOUND",
+   "source_ids": [],
+   "source_locator": null,
+   "verified_at": null,
+   "note": null
+  },
+  "stop_loss_requirement": {
+   "value": {
+    "required": false,
+    "must_be_at_broker": null
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "minimum_holding_time": {
+   "value": null,
+   "status": "UNVERIFIED",
+   "unverified_reason": "NOT_FOUND",
+   "source_ids": [],
+   "source_locator": null,
+   "verified_at": null,
+   "note": null
+  },
+  "weekend_holding_allowed": {
+   "value": {
+    "allowed": false,
+    "close_deadline": {
+     "weekday": "FRI",
+     "time": "21:45",
+     "timezone": "Europe/Prague"
+    },
+    "applies_to": "all",
+    "exceptions": [],
+    "pending_orders_must_be_cancelled": true,
+    "reopen_after": null
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "overnight_holding_allowed": {
+   "value": {
+    "allowed": true,
+    "close_deadline": null
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "instrument_restrictions": {
+   "value": {
+    "mode": "blocklist",
+    "symbols": [
+     "BTCUSD"
+    ],
+    "asset_classes": []
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "expert_advisor_rules": {
+   "value": {
+    "allowed": true,
+    "conditions": null
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "arbitrage_latency_rules": {
+   "value": {
+    "policy": "prohibited",
+    "text": null
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "copy_trading_rules": {
+   "value": null,
+   "status": "UNVERIFIED",
+   "unverified_reason": "NOT_FOUND",
+   "source_ids": [],
+   "source_locator": null,
+   "verified_at": null,
+   "note": null
+  },
+  "hedging_rules": {
+   "value": {
+    "same_account": "allowed",
+    "across_accounts": "prohibited",
+    "across_firms": "prohibited"
+   },
+   "status": "VERIFIED",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": "2026-12-01",
+   "note": null
+  },
+  "inactivity_rule": {
+   "value": null,
+   "status": "UNVERIFIED",
+   "unverified_reason": "NOT_FOUND",
+   "source_ids": [],
+   "source_locator": null,
+   "verified_at": null,
+   "note": null
+  },
+  "payout_rules": {
+   "value": null,
+   "status": "NOT_APPLICABLE",
+   "unverified_reason": null,
+   "source_ids": [
+    "s1"
+   ],
+   "source_locator": null,
+   "verified_at": null,
+   "note": null
+  },
+  "funded_account_differences": {
+   "value": null,
+   "status": "UNVERIFIED",
+   "unverified_reason": "NOT_FOUND",
+   "source_ids": [],
+   "source_locator": null,
+   "verified_at": null,
+   "note": null
+  },
+  "news_trading_rules": [
+   {
+    "id": "n1",
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+     "s1"
+    ],
+    "verified_at": "2026-12-01",
+    "note": null,
+    "restricted": true,
+    "event_scope": "high_impact",
+    "window_before_seconds": 120,
+    "window_after_seconds": 120,
+    "restricted_actions": [
+     "open",
+     "close"
+    ],
+    "affected_instruments": "currency_match",
+    "applies_to_phase": null
+   }
+  ],
+  "mandatory_close_times": [
+   {
+    "id": "none",
+    "status": "NOT_APPLICABLE",
+    "unverified_reason": null,
+    "source_ids": [
+     "s1"
+    ],
+    "verified_at": null,
+    "note": "the firm states it has none"
+   }
+  ],
+  "trading_session_restrictions": [
+   {
+    "id": "none",
+    "status": "NOT_APPLICABLE",
+    "unverified_reason": null,
+    "source_ids": [
+     "s1"
+    ],
+    "verified_at": null,
+    "note": "the firm states it has none"
+   }
+  ],
+  "restricted_strategies": [
+   {
+    "id": "r1",
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+     "s1"
+    ],
+    "verified_at": "2026-12-01",
+    "note": null,
+    "category": "latency_arbitrage",
+    "policy": "prohibited",
+    "conditions": null
+   },
+   {
+    "id": "r2",
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+     "s1"
+    ],
+    "verified_at": "2026-12-01",
+    "note": null,
+    "category": "martingale",
+    "policy": "conditional",
+    "conditions": "max 3 steps"
+   },
+   {
+    "id": "r3",
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+     "s1"
+    ],
+    "verified_at": "2026-12-01",
+    "note": null,
+    "category": "cross_account_hedging",
+    "policy": "prohibited",
+    "conditions": null
+   }
+  ],
+  "consistency_rules": [
+   {
+    "id": "c1",
+    "status": "VERIFIED",
+    "unverified_reason": null,
+    "source_ids": [
+     "s1"
+    ],
+    "verified_at": "2026-12-01",
+    "note": null,
+    "type": "max_best_day_profit_share",
+    "threshold_percent": 40,
+    "evaluated_at": "phase_completion"
+   }
+  ],
+  "other_rules": [],
+  "unverified_items": [],
+  "change_log": []
+ },
+ "profile_validation": {
+  "engine_version": "1.0.0",
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "unverified": [
+   {
+    "rule": "maximum_risk_per_trade",
+    "reason": "NOT_FOUND",
+    "has_candidate_value": false,
+    "note": null
+   },
+   {
+    "rule": "maximum_open_positions",
+    "reason": "NOT_FOUND",
+    "has_candidate_value": false,
+    "note": null
+   },
+   {
+    "rule": "minimum_holding_time",
+    "reason": "NOT_FOUND",
+    "has_candidate_value": false,
+    "note": null
+   },
+   {
+    "rule": "copy_trading_rules",
+    "reason": "NOT_FOUND",
+    "has_candidate_value": false,
+    "note": null
+   },
+   {
+    "rule": "inactivity_rule",
+    "reason": "NOT_FOUND",
+    "has_candidate_value": false,
+    "note": null
+   },
+   {
+    "rule": "funded_account_differences",
+    "reason": "NOT_FOUND",
+    "has_candidate_value": false,
+    "note": null
+   }
+  ],
+  "unverified_count": 6,
+  "manual_verification_required": true,
+  "fully_verified": false,
+  "ready_for": {
+   "daily_loss_monitoring": true,
+   "overall_loss_monitoring": true,
+   "progress_tracking": true,
+   "weekend_monitoring": true,
+   "news_monitoring": true
+  },
+  "official_sources": 1,
+  "rules_age_days": 3.84,
+  "rule_review_due": false,
+  "note": "A profile with unverified rules can still be monitored on its verified rules, but the account must never be reported as fully compliant."
+ },
+ "rule_catalog": [
+  {
+   "group": "All rules (example catalogue)",
+   "rules": [
+    {
+     "key": "starting_balance",
+     "label": "Starting balance"
+    },
+    {
+     "key": "profit_target",
+     "label": "Profit target"
+    },
+    {
+     "key": "daily_loss_limit",
+     "label": "Daily loss limit"
+    },
+    {
+     "key": "daily_loss_method",
+     "label": "Daily loss method"
+    },
+    {
+     "key": "daily_reset_time",
+     "label": "Daily reset time"
+    },
+    {
+     "key": "daily_reset_timezone",
+     "label": "Daily reset timezone"
+    },
+    {
+     "key": "maximum_loss_limit",
+     "label": "Maximum loss limit"
+    },
+    {
+     "key": "drawdown_type",
+     "label": "Drawdown type"
+    },
+    {
+     "key": "maximum_loss_method",
+     "label": "Maximum loss method"
+    },
+    {
+     "key": "floating_pnl_treatment",
+     "label": "Floating pnl treatment"
+    },
+    {
+     "key": "minimum_trading_days",
+     "label": "Minimum trading days"
+    },
+    {
+     "key": "maximum_evaluation_duration",
+     "label": "Maximum evaluation duration"
+    },
+    {
+     "key": "evaluation_deadline",
+     "label": "Evaluation deadline"
+    },
+    {
+     "key": "maximum_position_size",
+     "label": "Maximum position size"
+    },
+    {
+     "key": "maximum_leverage",
+     "label": "Maximum leverage"
+    },
+    {
+     "key": "maximum_risk_per_trade",
+     "label": "Maximum risk per trade"
+    },
+    {
+     "key": "maximum_open_positions",
+     "label": "Maximum open positions"
+    },
+    {
+     "key": "stop_loss_requirement",
+     "label": "Stop loss requirement"
+    },
+    {
+     "key": "minimum_holding_time",
+     "label": "Minimum holding time"
+    },
+    {
+     "key": "weekend_holding_allowed",
+     "label": "Weekend holding allowed"
+    },
+    {
+     "key": "overnight_holding_allowed",
+     "label": "Overnight holding allowed"
+    },
+    {
+     "key": "instrument_restrictions",
+     "label": "Instrument restrictions"
+    },
+    {
+     "key": "expert_advisor_rules",
+     "label": "Expert advisor rules"
+    },
+    {
+     "key": "arbitrage_latency_rules",
+     "label": "Arbitrage latency rules"
+    },
+    {
+     "key": "copy_trading_rules",
+     "label": "Copy trading rules"
+    },
+    {
+     "key": "hedging_rules",
+     "label": "Hedging rules"
+    },
+    {
+     "key": "inactivity_rule",
+     "label": "Inactivity rule"
+    },
+    {
+     "key": "payout_rules",
+     "label": "Payout rules"
+    },
+    {
+     "key": "funded_account_differences",
+     "label": "Funded account differences"
+    },
+    {
+     "key": "news_trading_rules",
+     "label": "News trading rules"
+    },
+    {
+     "key": "mandatory_close_times",
+     "label": "Mandatory close times"
+    },
+    {
+     "key": "trading_session_restrictions",
+     "label": "Trading session restrictions"
+    },
+    {
+     "key": "restricted_strategies",
+     "label": "Restricted strategies"
+    },
+    {
+     "key": "consistency_rules",
+     "label": "Consistency rules"
+    },
+    {
+     "key": "other_rules",
+     "label": "Other rules"
+    }
+   ]
+  }
+ ],
+ "checklist": [
+  {
+   "item": "Verified rules profile",
+   "status": "PARTIAL",
+   "detail": "6 rules unverified (example)."
+  },
+  {
+   "item": "Scheduled monitoring",
+   "status": "OK",
+   "detail": "example"
+  }
+ ],
+ "sessions": [
+  {
+   "name": "PropAcct",
+   "quote_connection": "FIX",
+   "trade_connection": "FIX",
+   "quote_status": "CONNECTED",
+   "trade_status": "CONNECTED",
+   "last_tick": "2026-12-04T20:09:58+00:00",
+   "open_orders": 2,
+   "avg_exec_ms_close": 210,
+   "avg_slippage_close": 12,
+   "equity": 100608.0,
+   "balance": 100500.0,
+   "equity_reported": true,
+   "is_trading_account": true,
+   "connection_type": "FIX",
+   "account_currency": "USD"
+  },
+  {
+   "name": "Feed",
+   "quote_connection": "FEED",
+   "trade_connection": "FEED",
+   "quote_status": "CONNECTED",
+   "trade_status": "CONNECTED",
+   "last_tick": "2026-12-04T20:09:59+00:00",
+   "open_orders": 0,
+   "equity": null,
+   "balance": null,
+   "is_trading_account": false
+  }
+ ],
+ "strategies": [
+  {
+   "id": 1,
+   "label": "trendpulse-gold",
+   "type": "TrendPulse",
+   "status": "Running",
+   "trading_enabled": true,
+   "sessions_text": "Feed vs PropAcct",
+   "trade_sessions": [
+    "PropAcct"
+   ],
+   "feed_session": "Feed",
+   "errors": 0,
+   "open_orders": 1,
+   "use_news_filter": true,
+   "news_action": 1,
+   "time_to_start": "07:00:00",
+   "time_to_stop": "20:00:00",
+   "trading_intervals": [],
+   "close_on_days": {
+    "MON": false,
+    "TUE": false,
+    "WED": false,
+    "THU": false,
+    "FRI": true,
+    "SAT": false
+   },
+   "close_time": "20:30:00",
+   "equity_manager": {
+    "enabled": false,
+    "units": "%",
+    "max_loss": 0.0,
+    "max_profit": 0.0
+   },
+   "equity_control": {
+    "enabled": true,
+    "max_loss_percent": 3,
+    "max_loss_value": 0,
+    "low_barrier": 0
+   },
+   "two_leg": false,
+   "categories": [
+    "trend_following"
+   ],
+   "category_evidence": [
+    "example"
+   ],
+   "flags": {},
+   "other": {
+    "TradePause": 5
+   },
+   "instruments": [
+    {
+     "symbol": "XAUUSD",
+     "enabled": true,
+     "volume": 50.0,
+     "volume_units": "units",
+     "volume_lots": 0.5,
+     "digits": 2,
+     "stop_loss_points": 1000.0,
+     "take_profit_points": 2000.0,
+     "trailing_step_points": 200.0,
+     "stop_kind": "hidden",
+     "worst_case_loss_per_trade": 500.0
+    }
+   ],
+   "disabled_instruments": []
+  },
+  {
+   "id": 2,
+   "label": "phantomdrift-eurusd",
+   "type": "PhantomDrift",
+   "status": "Stopped",
+   "trading_enabled": true,
+   "sessions_text": "PropAcct vs PropAcct",
+   "trade_sessions": [
+    "PropAcct"
+   ],
+   "feed_session": "Feed",
+   "errors": 2,
+   "open_orders": 1,
+   "use_news_filter": false,
+   "news_action": 0,
+   "time_to_start": "00:00:00",
+   "time_to_stop": "00:00:00",
+   "trading_intervals": [],
+   "close_on_days": null,
+   "close_time": null,
+   "equity_manager": {
+    "enabled": false,
+    "units": "%",
+    "max_loss": 0.0,
+    "max_profit": 0.0
+   },
+   "two_leg": true,
+   "single_session": true,
+   "categories": [
+    "grid",
+    "martingale"
+   ],
+   "category_evidence": [
+    "example LotExponent 1.7"
+   ],
+   "flags": {
+    "lot_growth": "LotExponent 1.7"
+   },
+   "other": {},
+   "instruments": [
+    {
+     "symbol": "EURUSD",
+     "enabled": true,
+     "volume": 20000.0,
+     "volume_units": "units",
+     "volume_lots": 0.2,
+     "digits": 5,
+     "stop_loss_points": 300.0,
+     "take_profit_points": 600.0,
+     "trailing_step_points": 0.0,
+     "stop_kind": "hidden",
+     "worst_case_loss_per_trade": 60.0
+    }
+   ],
+   "disabled_instruments": [
+    "USDJPY"
+   ]
+  }
+ ],
+ "other_strategies": [],
+ "open_positions": [
+  {
+   "id": "T-1001",
+   "ticket": "T-1001",
+   "session": "PropAcct",
+   "symbol": "XAUUSD",
+   "side": "BUY",
+   "volume": 50.0,
+   "volume_units": "units (ounces)",
+   "volume_lots": 0.5,
+   "open_time": "2026-12-04T15:05:00+00:00",
+   "open_price": 3664.5,
+   "strategy": "trendpulse-gold",
+   "strategy_status": "Running",
+   "session_connected": true,
+   "floating_pnl": 150.0,
+   "floating_pnl_source": "example",
+   "stop_price": 3654.5,
+   "stop_kind": "hidden",
+   "pnl_at_stop": -500.0,
+   "stop_slippage_estimate": 15.0,
+   "commission": 0.0,
+   "swap": 0.0,
+   "asset_class": "metals"
+  },
+  {
+   "id": "T-1002",
+   "ticket": "T-1002",
+   "session": "PropAcct",
+   "symbol": "EURUSD",
+   "side": "SELL",
+   "volume": 20000.0,
+   "volume_units": "units",
+   "volume_lots": 0.2,
+   "open_time": "2026-12-04T12:40:00+00:00",
+   "open_price": 1.0852,
+   "strategy": "phantomdrift-eurusd",
+   "strategy_status": "Stopped",
+   "session_connected": true,
+   "floating_pnl": -42.0,
+   "floating_pnl_source": "example",
+   "stop_price": 1.0882,
+   "stop_kind": "hidden",
+   "take_profit_note": "example note",
+   "pnl_at_stop": -60.0,
+   "stop_slippage_estimate": 4.0,
+   "commission": 0.0,
+   "swap": 0.0,
+   "asset_class": "forex"
+  }
+ ],
+ "orders": {
+  "pending_listed": 0,
+  "rejected": 0
+ },
+ "news": {
+  "read_at": "2026-12-04T20:10:00+00:00",
+  "event_count": 2,
+  "enabled_count": 2,
+  "before_seconds": 10,
+  "after_seconds": 10,
+  "include_high": true,
+  "include_medium": true,
+  "include_low": false,
+  "symbols_filter": "EUR,USD",
+  "strategies_using_filter": 1,
+  "events": [
+   {
+    "time": "2026-12-04T20:11:30+00:00",
+    "currency": "USD",
+    "impact": "High",
+    "title": "Central bank speech",
+    "enabled": true
+   },
+   {
+    "time": "2026-12-04T20:35:00+00:00",
+    "currency": "EUR",
+    "impact": "High",
+    "title": "CPI release",
+    "enabled": true
+   }
+  ],
+  "hint": ""
+ },
+ "performance": {
+  "scope": "example",
+  "read_at": "2026-12-04T20:10:00+00:00",
+  "note": "Example figures.",
+  "periods": [
+   {
+    "trades": 25,
+    "wins": 14,
+    "losses": 11,
+    "win_rate": 56.0,
+    "net": 500.0,
+    "gross_profit": 2100.0,
+    "gross_loss": -1600.0,
+    "profit_factor": 1.31,
+    "avg_win": 150.0,
+    "avg_loss": -145.45,
+    "largest_win": 500.0,
+    "largest_loss": -450.0,
+    "max_dd_closed": 450.0,
+    "label": "Today",
+    "from": "2026-12-04T00:00:00+00:00"
+   },
+   {
+    "trades": 25,
+    "wins": 14,
+    "losses": 11,
+    "win_rate": 56.0,
+    "net": 500.0,
+    "gross_profit": 2100.0,
+    "gross_loss": -1600.0,
+    "profit_factor": 1.31,
+    "avg_win": 150.0,
+    "avg_loss": -145.45,
+    "largest_win": 500.0,
+    "largest_loss": -450.0,
+    "max_dd_closed": 450.0,
+    "label": "All",
+    "from": null
+   }
+  ],
+  "by_symbol_all": [
+   {
+    "symbol": "XAUUSD",
+    "trades": 20,
+    "net": 620.0
+   },
+   {
+    "symbol": "EURUSD",
+    "trades": 5,
+    "net": -120.0
+   }
+  ],
+  "flow_week": {
+   "trades": 25,
+   "buy_percent": 52.0,
+   "hold_p10": 95.0,
+   "hold_median": 900.0,
+   "hold_p90": 5400.0,
+   "under_10s": 0.0,
+   "under_60s": 4.0,
+   "under_5min": 28.0,
+   "under_1h": 84.0,
+   "active_days": 5,
+   "opens_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    1,
+    0,
+    2,
+    4,
+    3,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "stop_example": {
+   "ticket": "T-0990",
+   "planned_loss": 500.0,
+   "actual_loss": 512.0,
+   "note": "example"
+  }
+ },
+ "matrix": {
+  "engine_version": "1.0.0",
+  "as_of": "2026-12-04T20:10:00+00:00",
+  "overall": "VIOLATION",
+  "counts": {
+   "VIOLATION": 2,
+   "COMPLIANT": 6,
+   "WARNING": 9,
+   "NOT APPLICABLE": 6,
+   "UNKNOWN": 6
+  },
+  "rows": [
+   {
+    "rule_key": "news_trading_rules",
+    "rule": "News trading",
+    "requirement": "No open / close from 120 s before to 120 s after high impact events",
+    "setting": "UseNewsFilter=True, NewsAction=1; News tab window 10 s before / 10 s after; 2 events loaded, 2 enabled",
+    "status": "VIOLATION",
+    "required_action": "Widen the News tab window: window before the event is 10 s, the rule needs 120 s; window after the event is 10 s, the rule needs 120 s. Needs approval (update_news_settings).",
+    "strategy": "trendpulse-gold",
+    "source_tools": [
+     "get_strategy_settings",
+     "get_news"
+    ],
+    "limitation": "SharpTrader's news filter only stops NEW entries. The rule also restricts close, which no setting prevents: stops and take-profits can still execute inside the window."
+   },
+   {
+    "rule_key": "news_trading_rules",
+    "rule": "News trading",
+    "requirement": "No open / close from 120 s before to 120 s after high impact events",
+    "setting": "UseNewsFilter=False, NewsAction=0; News tab window 10 s before / 10 s after; 2 events loaded, 2 enabled",
+    "status": "VIOLATION",
+    "required_action": "Set UseNewsFilter=true and NewsAction=1 ('don't trade on news') on this strategy, window at least 120 s / 120 s, and load the calendar. Needs approval; the strategy must be stopped to change it.",
+    "strategy": "phantomdrift-eurusd",
+    "source_tools": [
+     "get_strategy_settings",
+     "get_news"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "weekend_holding_allowed",
+    "rule": "Weekend holding",
+    "requirement": "Positions closed by Fri 4 Dec 21:45 UTC+01:00 (Europe/Prague) = Fri 20:45:00 on SharpTrader's clock",
+    "setting": "CloseOnFri=True, CloseTime=20:30:00 (SharpTrader clock, UTC+00:00)",
+    "status": "COMPLIANT",
+    "required_action": "None.",
+    "strategy": "trendpulse-gold",
+    "source_tools": [
+     "get_strategy_settings"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "weekend_holding_allowed",
+    "rule": "Weekend holding",
+    "requirement": "Positions closed by Fri 4 Dec 21:45 UTC+01:00 (Europe/Prague) = Fri 20:45:00 on SharpTrader's clock",
+    "setting": "No close-by-weekday setting for strategy type PhantomDrift; TimeToStopTrade=00:00:00",
+    "status": "WARNING",
+    "required_action": "No SharpTrader setting closes this strategy's positions at the deadline. Use the Session Guardian warnings (60 and 15 minutes before) and close by hand, or stop new entries earlier with TimeToStopTrade.",
+    "strategy": "phantomdrift-eurusd",
+    "source_tools": [
+     "get_strategy_settings"
+    ],
+    "limitation": "No corresponding parameter for this strategy type: external monitoring is the control."
+   },
+   {
+    "rule_key": "overnight_holding_allowed",
+    "rule": "Overnight holding",
+    "requirement": "Allowed",
+    "setting": "Auto-close settings not required",
+    "status": "NOT APPLICABLE",
+    "required_action": "None.",
+    "strategy": null,
+    "source_tools": [
+     "get_strategy_settings"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "mandatory_close_times",
+    "rule": "Mandatory close times",
+    "requirement": "None stated by the firm",
+    "setting": "Auto-close settings not required",
+    "status": "NOT APPLICABLE",
+    "required_action": "None.",
+    "strategy": null,
+    "source_tools": [
+     "get_strategy_settings"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "trading_session_restrictions",
+    "rule": "Trading hours",
+    "requirement": "No restriction stated by the firm",
+    "setting": "Trading windows (SharpTrader clock): trendpulse-gold: 07:00:00-20:00:00; phantomdrift-eurusd: no time restriction",
+    "status": "NOT APPLICABLE",
+    "required_action": "None.",
+    "strategy": null,
+    "source_tools": [
+     "get_strategy_settings",
+     "get_strategy_instruments"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "instrument_restrictions",
+    "rule": "Instruments",
+    "requirement": "Not: BTCUSD",
+    "setting": "Enabled: XAUUSD",
+    "status": "COMPLIANT",
+    "required_action": "None.",
+    "strategy": "trendpulse-gold",
+    "source_tools": [
+     "get_strategy_instruments"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "maximum_position_size",
+    "rule": "Position size",
+    "requirement": "Max 5 lots per order",
+    "setting": "Volume per order: XAUUSD=50 units (0.5 lots)",
+    "status": "COMPLIANT",
+    "required_action": "None.",
+    "strategy": "trendpulse-gold",
+    "source_tools": [
+     "get_strategy_instruments"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "stop_loss_requirement",
+    "rule": "Protective stop",
+    "requirement": "No stop-loss requirement",
+    "setting": "StopLoss points: XAUUSD=1000; stop kind: hidden",
+    "status": "WARNING",
+    "required_action": "Hidden stops protect only while SharpTrader is connected and the strategy is running.",
+    "strategy": "trendpulse-gold",
+    "source_tools": [
+     "get_strategy_instruments"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "maximum_risk_per_trade",
+    "rule": "Risk per trade",
+    "requirement": "UNKNOWN - no such rule found",
+    "setting": "Loss at the stop per trade: XAUUSD=500.00",
+    "status": "UNKNOWN",
+    "required_action": "Confirm with the firm whether a maximum risk per trade applies.",
+    "strategy": "trendpulse-gold",
+    "source_tools": [
+     "get_strategy_instruments"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "instrument_restrictions",
+    "rule": "Instruments",
+    "requirement": "Not: BTCUSD",
+    "setting": "Enabled: EURUSD",
+    "status": "COMPLIANT",
+    "required_action": "None.",
+    "strategy": "phantomdrift-eurusd",
+    "source_tools": [
+     "get_strategy_instruments"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "maximum_position_size",
+    "rule": "Position size",
+    "requirement": "Max 5 lots per order",
+    "setting": "Volume per order: EURUSD=20000 units (0.2 lots) - lot growth settings active: LotExponent 1.7",
+    "status": "WARNING",
+    "required_action": "Lots can grow beyond the base size (LotExponent 1.7): compute the largest possible order and compare it with the limit.",
+    "strategy": "phantomdrift-eurusd",
+    "source_tools": [
+     "get_strategy_instruments"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "stop_loss_requirement",
+    "rule": "Protective stop",
+    "requirement": "No stop-loss requirement",
+    "setting": "StopLoss points: EURUSD=300; stop kind: hidden",
+    "status": "WARNING",
+    "required_action": "Hidden stops protect only while SharpTrader is connected and the strategy is running.",
+    "strategy": "phantomdrift-eurusd",
+    "source_tools": [
+     "get_strategy_instruments"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "maximum_risk_per_trade",
+    "rule": "Risk per trade",
+    "requirement": "UNKNOWN - no such rule found",
+    "setting": "Loss at the stop per trade: EURUSD=60.00",
+    "status": "UNKNOWN",
+    "required_action": "Confirm with the firm whether a maximum risk per trade applies.",
+    "strategy": "phantomdrift-eurusd",
+    "source_tools": [
+     "get_strategy_instruments"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "daily_loss_limit",
+    "rule": "Daily loss limit",
+    "requirement": "5 %",
+    "setting": "equity control on, MaxEquityLossPercent=3, MaxEquityLossValue=0, EquityLowBarrrier=0",
+    "status": "WARNING",
+    "required_action": "A native guard exists but is not the firm's calculation: keep the Risk Guardian's monitoring and confirm in SharpTrader what the guard does when it triggers.",
+    "strategy": "trendpulse-gold",
+    "source_tools": [
+     "get_strategy_settings"
+    ],
+    "limitation": "SharpTrader's guards are per strategy and use the strategy's own equity baseline; they do not apply the firm's method (reset time, day-start reference, trailing peak) and their behaviour at the trigger is not described by the MCP tools."
+   },
+   {
+    "rule_key": "daily_loss_limit",
+    "rule": "Daily loss limit",
+    "requirement": "5 %",
+    "setting": "equity manager off",
+    "status": "WARNING",
+    "required_action": "No native guard backs this limit. The Risk Guardian's monitoring is the control; consider an equity-manager maxLoss well inside the firm limit as a backstop (needs approval).",
+    "strategy": "phantomdrift-eurusd",
+    "source_tools": [
+     "get_strategy_settings"
+    ],
+    "limitation": "SharpTrader's guards are per strategy and use the strategy's own equity baseline; they do not apply the firm's method (reset time, day-start reference, trailing peak) and their behaviour at the trigger is not described by the MCP tools."
+   },
+   {
+    "rule_key": "maximum_loss_limit",
+    "rule": "Overall loss limit",
+    "requirement": "10 %",
+    "setting": "equity control on, MaxEquityLossPercent=3, MaxEquityLossValue=0, EquityLowBarrrier=0",
+    "status": "WARNING",
+    "required_action": "A native guard exists but is not the firm's calculation: keep the Risk Guardian's monitoring and confirm in SharpTrader what the guard does when it triggers.",
+    "strategy": "trendpulse-gold",
+    "source_tools": [
+     "get_strategy_settings"
+    ],
+    "limitation": "SharpTrader's guards are per strategy and use the strategy's own equity baseline; they do not apply the firm's method (reset time, day-start reference, trailing peak) and their behaviour at the trigger is not described by the MCP tools."
+   },
+   {
+    "rule_key": "maximum_loss_limit",
+    "rule": "Overall loss limit",
+    "requirement": "10 %",
+    "setting": "equity manager off",
+    "status": "WARNING",
+    "required_action": "No native guard backs this limit. The Risk Guardian's monitoring is the control; consider an equity-manager maxLoss well inside the firm limit as a backstop (needs approval).",
+    "strategy": "phantomdrift-eurusd",
+    "source_tools": [
+     "get_strategy_settings"
+    ],
+    "limitation": "SharpTrader's guards are per strategy and use the strategy's own equity baseline; they do not apply the firm's method (reset time, day-start reference, trailing peak) and their behaviour at the trigger is not described by the MCP tools."
+   },
+   {
+    "rule_key": "restricted_strategies",
+    "rule": "Prohibited strategies",
+    "requirement": "Prohibited: latency_arbitrage, cross_account_hedging",
+    "setting": "type TrendPulse; categories: trend_following; evidence: example",
+    "status": "UNKNOWN",
+    "required_action": "Confirm with the firm: trend_following (not covered by the profile).",
+    "strategy": "trendpulse-gold",
+    "source_tools": [
+     "list_strategies",
+     "get_strategy_settings"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "restricted_strategies",
+    "rule": "Prohibited strategies",
+    "requirement": "Prohibited: latency_arbitrage, cross_account_hedging",
+    "setting": "type PhantomDrift; categories: grid, martingale; evidence: example LotExponent 1.7",
+    "status": "WARNING",
+    "required_action": "Conditions: martingale: max 3 steps. Confirm with the firm: grid (not covered by the profile).",
+    "strategy": "phantomdrift-eurusd",
+    "source_tools": [
+     "list_strategies",
+     "get_strategy_settings"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "expert_advisor_rules",
+    "rule": "Automated trading",
+    "requirement": "Allowed",
+    "setting": "2 automated strategies on the account (1 running)",
+    "status": "COMPLIANT",
+    "required_action": "None.",
+    "strategy": null,
+    "source_tools": [
+     "list_strategies"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "hedging_rules",
+    "rule": "Hedging",
+    "requirement": "same account hedging allowed",
+    "setting": "two-leg strategy (PhantomDrift); legs on the same account",
+    "status": "COMPLIANT",
+    "required_action": "None.",
+    "strategy": "phantomdrift-eurusd",
+    "source_tools": [
+     "get_strategy_settings"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "minimum_holding_time",
+    "rule": "Minimum holding time",
+    "requirement": "UNKNOWN - no such rule found",
+    "setting": "median hold 900 s, 10th percentile 95 s, 4% closed within 60 s (25 trades, week (example))",
+    "status": "UNKNOWN",
+    "required_action": "Confirm with the firm whether a minimum holding time or a short-trade share limit applies.",
+    "strategy": null,
+    "source_tools": [
+     "get_flow_profile",
+     "get_strategy_settings"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "maximum_leverage",
+    "rule": "Leverage",
+    "requirement": "{\"default\": 100, \"by_asset_class\": {\"metals\": 30}}",
+    "setting": "Not exposed by the SharpTrader MCP tools",
+    "status": "UNKNOWN",
+    "required_action": "Read the account leverage and margin from the trading platform.",
+    "strategy": null,
+    "source_tools": [],
+    "limitation": "Missing read tool: account information (leverage, margin)."
+   },
+   {
+    "rule_key": "copy_trading_rules",
+    "rule": "Copy trading",
+    "requirement": "UNKNOWN - not found in official sources",
+    "setting": "Cannot be determined from SharpTrader (it sees one installation only)",
+    "status": "UNKNOWN",
+    "required_action": "State to the firm how the account is traded; identical trades across accounts are visible to the firm, not to this tool.",
+    "strategy": null,
+    "source_tools": [],
+    "limitation": null
+   },
+   {
+    "rule_key": "profit_target",
+    "rule": "Profit target",
+    "requirement": "{\"amount\": 10, \"unit\": \"percent\", \"percent_of\": \"starting_balance\", \"requires_positions_closed\": true}",
+    "setting": "Outcome rule: no setting applies",
+    "status": "NOT APPLICABLE",
+    "required_action": "Tracked by the Challenge Performance Tracker.",
+    "strategy": null,
+    "source_tools": [
+     "get_order_history",
+     "get_performance"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "minimum_trading_days",
+    "rule": "Minimum trading days",
+    "requirement": "{\"count\": 4, \"definition\": \"day_with_trade_opened\"}",
+    "setting": "Outcome rule: no setting applies",
+    "status": "NOT APPLICABLE",
+    "required_action": "Tracked by the Challenge Performance Tracker.",
+    "strategy": null,
+    "source_tools": [
+     "get_order_history",
+     "get_performance"
+    ],
+    "limitation": null
+   },
+   {
+    "rule_key": "consistency_rules",
+    "rule": "Consistency",
+    "requirement": "1 rule(s) in the profile",
+    "setting": "Outcome rule: no setting applies",
+    "status": "NOT APPLICABLE",
+    "required_action": "Tracked by the Challenge Performance Tracker.",
+    "strategy": null,
+    "source_tools": [
+     "get_order_history"
+    ],
+    "limitation": null
+   }
+  ],
+  "sharptrader_utc_offset": "+00:00",
+  "note": "COMPLIANT overall is reported only when no row is UNKNOWN, WARNING or VIOLATION. No setting was changed: every required action needs the user's explicit approval.",
+  "actions_taken": "none (read-only)"
+ },
+ "risk": {
+  "engine_version": "1.0.0",
+  "as_of": "2026-12-04T20:10:00+00:00",
+  "status": "HIGH RISK",
+  "has_unknown": false,
+  "confidence": "HIGH",
+  "equity_source": "broker_reported",
+  "balance": 100500.0,
+  "equity": 100608.0,
+  "floating_pnl": 108.0,
+  "realized_pnl_today": null,
+  "daily": {
+   "rule": "daily_loss_limit",
+   "rule_states": {
+    "daily_loss_limit": "VERIFIED",
+    "daily_loss_method": "VERIFIED"
+   },
+   "limit_amount": 5000.0,
+   "reference": "day_start_balance",
+   "reference_value": 100950.0,
+   "floor": 95950.0,
+   "floor_source": "computed from the profile's method",
+   "measured_on": "equity",
+   "measured_value": 100608.0,
+   "remaining": 4658.0,
+   "consumed_percent": 6.84,
+   "breached": false,
+   "internal_threshold_reached": null,
+   "alert": "INFO",
+   "status": "COMPUTED",
+   "provisional": false,
+   "projection": {
+    "projected_value_if_stops_execute": 99943.0,
+    "internal_safety_buffer": 250.0,
+    "remaining_after_stops_and_buffer": 3743.0,
+    "projected_consumed_percent": 20.14,
+    "open_positions_could_breach": false
+   }
+  },
+  "overall": {
+   "rule": "maximum_loss_limit",
+   "rule_states": {
+    "maximum_loss_limit": "VERIFIED",
+    "drawdown_type": "VERIFIED",
+    "maximum_loss_method": "VERIFIED"
+   },
+   "limit_amount": 10000.0,
+   "reference": "starting_balance",
+   "reference_value": 100000.0,
+   "floor": 90000.0,
+   "floor_source": "computed from the profile's method",
+   "measured_on": "equity",
+   "measured_value": 100608.0,
+   "remaining": 10608.0,
+   "consumed_percent": 0.0,
+   "breached": false,
+   "internal_threshold_reached": null,
+   "alert": "INFO",
+   "status": "COMPUTED",
+   "provisional": false,
+   "drawdown_type": "static",
+   "projection": {
+    "projected_value_if_stops_execute": 99943.0,
+    "internal_safety_buffer": 500.0,
+    "remaining_after_stops_and_buffer": 9443.0,
+    "projected_consumed_percent": 0.57,
+    "open_positions_could_breach": false
+   }
+  },
+  "binding_limit": {
+   "limit": "daily",
+   "remaining": 4658.0,
+   "floor": 95950.0
+  },
+  "open_risk": {
+   "positions": 2,
+   "additional_loss_if_all_effective_stops_execute": 650.0,
+   "stop_slippage_estimate": 15.0,
+   "unbounded_positions": [
+    {
+     "id": "T-1002",
+     "symbol": "EURUSD",
+     "strategy": "phantomdrift-eurusd",
+     "reason": "hidden stop is held inside SharpTrader and is not enforced (strategy Stopped)",
+     "floating_pnl": -42.0,
+     "stop_price": 1.0882,
+     "stop_kind": "hidden"
+    }
+   ],
+   "bounded": false,
+   "balance_change_if_all_effective_stops_execute": -515.0,
+   "by_strategy": [
+    {
+     "strategy": "trendpulse-gold",
+     "positions": 1,
+     "floating_pnl": 150.0,
+     "additional_loss_at_stops": 665.0,
+     "unbounded_positions": 0,
+     "strategy_status": "Running",
+     "share_of_open_risk_percent": 100.0
+    },
+    {
+     "strategy": "phantomdrift-eurusd",
+     "positions": 1,
+     "floating_pnl": -42.0,
+     "additional_loss_at_stops": 0.0,
+     "unbounded_positions": 1,
+     "strategy_status": "Stopped",
+     "share_of_open_risk_percent": 0.0
+    }
+   ],
+   "by_symbol": [
+    {
+     "symbol": "XAUUSD",
+     "positions": 1,
+     "floating_pnl": 150.0,
+     "additional_loss_at_stops": 665.0,
+     "unbounded_positions": 0,
+     "share_of_open_risk_percent": 100.0
+    },
+    {
+     "symbol": "EURUSD",
+     "positions": 1,
+     "floating_pnl": -42.0,
+     "additional_loss_at_stops": 0.0,
+     "unbounded_positions": 1,
+     "share_of_open_risk_percent": 0.0
+    }
+   ]
+  },
+  "remaining_allowable_new_risk": null,
+  "margin": {
+   "used": null,
+   "free": null,
+   "level_percent": null,
+   "status": "UNKNOWN",
+   "note": "Margin is not exposed by the SharpTrader MCP tools; take it from the platform."
+  },
+  "data_gaps": [],
+  "recommendations": [
+   "Position(s) T-1002 have no effective protective stop, so the possible loss is not bounded. Decide what to do with them before anything else (no action is taken automatically)."
+  ],
+  "notes": [],
+  "internal_thresholds": {
+   "loss_allowance_percent": [
+    50.0,
+    70.0,
+    85.0,
+    95.0
+   ],
+   "alerts": [
+    "WARNING",
+    "WARNING",
+    "HIGH RISK",
+    "CRITICAL"
+   ],
+   "safety_buffer_percent_of_limit": 5.0,
+   "note": "Internal monitoring thresholds, not prop firm rules."
+  },
+  "actions_taken": "none (read-only)"
+ },
+ "deadlines": {
+  "engine_version": "1.0.0",
+  "as_of": "2026-12-04T20:10:00+00:00",
+  "sharptrader_utc_offset": "+00:00",
+  "status": "WARNING",
+  "deadlines": [
+   {
+    "kind": "weekend_close",
+    "label": "Close before the weekend",
+    "rule": "weekend_holding_allowed",
+    "rule_state": "VERIFIED",
+    "at_utc": "2026-12-04T20:45:00+00:00",
+    "at_firm_local": "2026-12-04T21:45:00+01:00",
+    "firm_timezone": "Europe/Prague",
+    "at_sharptrader_local": "2026-12-04T20:45:00+00:00",
+    "minutes_remaining": 35.0,
+    "stage": "WARN_60",
+    "alert": "WARNING",
+    "applies_to": "all",
+    "open_positions_affected": [
+     {
+      "id": "T-1001",
+      "symbol": "XAUUSD",
+      "strategy": "trendpulse-gold",
+      "open_time": "2026-12-04T15:05:00+00:00"
+     },
+     {
+      "id": "T-1002",
+      "symbol": "EURUSD",
+      "strategy": "phantomdrift-eurusd",
+      "open_time": "2026-12-04T12:40:00+00:00"
+     }
+    ],
+    "pending_orders_affected": [],
+    "exceptions": [],
+    "pending_orders_must_be_cancelled": true
+   }
+  ],
+  "unknown": [],
+  "daily_reset": {
+   "current_day_started_utc": "2026-12-03T23:00:00+00:00",
+   "next_reset_utc": "2026-12-04T23:00:00+00:00",
+   "next_reset_firm_local": "2026-12-05T00:00:00+01:00",
+   "next_reset_sharptrader_local": "2026-12-04T23:00:00+00:00",
+   "minutes_to_reset": 170.0,
+   "firm_weekday_now": "FRI"
+  },
+  "dst_transitions_next_21_days": [],
+  "notes": [
+   "Overnight holding is allowed by the profile (VERIFIED).",
+   "Mandatory close times: the firm states it has none.",
+   "Trading hours: the firm states no restriction."
+  ],
+  "internal_warning_minutes": [
+   60,
+   15
+  ],
+  "actions_taken": "none (read-only)"
+ },
+ "news_check": {
+  "engine_version": "1.0.0",
+  "as_of": "2026-12-04T20:10:00+00:00",
+  "rules": [
+   {
+    "id": "n1",
+    "rule_state": "VERIFIED",
+    "restricted": true,
+    "restricted_actions": [
+     "open",
+     "close"
+    ],
+    "event_scope": "high_impact",
+    "window_before_seconds": 120.0,
+    "window_after_seconds": 120.0,
+    "sharptrader_window_covers_rule": false,
+    "sharptrader_window_seconds": {
+     "before": 10.0,
+     "after": 10.0
+    },
+    "windows": [
+     {
+      "event": "Central bank speech",
+      "currency": "USD",
+      "impact": "High",
+      "event_time_utc": "2026-12-04T20:11:30+00:00",
+      "window_start_utc": "2026-12-04T20:09:30+00:00",
+      "window_end_utc": "2026-12-04T20:13:30+00:00",
+      "in_window_now": true,
+      "minutes_to_window": -0.5,
+      "minutes_to_window_end": 3.5,
+      "symbols_affected": [
+       "XAUUSD",
+       "EURUSD"
+      ],
+      "enabled_in_sharptrader": true,
+      "positions_affected": [
+       "T-1001",
+       "T-1002"
+      ]
+     },
+     {
+      "event": "CPI release",
+      "currency": "EUR",
+      "impact": "High",
+      "event_time_utc": "2026-12-04T20:35:00+00:00",
+      "window_start_utc": "2026-12-04T20:33:00+00:00",
+      "window_end_utc": "2026-12-04T20:37:00+00:00",
+      "in_window_now": false,
+      "minutes_to_window": 23.0,
+      "minutes_to_window_end": 27.0,
+      "symbols_affected": [
+       "EURUSD"
+      ],
+      "enabled_in_sharptrader": true,
+      "positions_affected": [
+       "T-1002"
+      ]
+     }
+    ],
+    "status": "IN_RESTRICTED_WINDOW",
+    "alert": "CRITICAL"
+   }
+  ],
+  "unknown": [],
+  "notes": [],
+  "actions_taken": "none (read-only)",
+  "status": "CRITICAL"
+ },
+ "preflight": {
+  "evaluations": [
+   {
+    "engine_version": "1.0.0",
+    "as_of": "2026-12-04T20:10:00+00:00",
+    "trade": {
+     "symbol": "XAUUSD",
+     "side": "BUY",
+     "volume_lots": 0.5,
+     "order_type": "MARKET",
+     "entry_price": 3664.5,
+     "stop_loss_price": 3654.5,
+     "stop_kind": "broker",
+     "value_per_price_unit": 50.0,
+     "expected_hold_seconds": 3600,
+     "strategy_categories": [
+      "discretionary"
+     ],
+     "session": "PropAcct",
+     "asset_class": "metals",
+     "notional_account_currency": 183225.0
+    },
+    "verdict": "BLOCKED — RULE VIOLATION",
+    "checks": [
+     {
+      "n": 1,
+      "check": "Instrument permitted",
+      "status": "PASS",
+      "detail": "XAUUSD is not on the prohibited list.",
+      "required": true
+     },
+     {
+      "n": 2,
+      "check": "Account allowed to trade now",
+      "status": "PASS",
+      "detail": "Account active, no loss limit breached, the firm states no trading-hours restriction.",
+      "required": true
+     },
+     {
+      "n": 3,
+      "check": "Order size permitted",
+      "status": "PASS",
+      "detail": "0.50 lots is within 5.00 lots per order.",
+      "required": true
+     },
+     {
+      "n": 4,
+      "check": "Leverage / margin sufficient",
+      "status": "PASS",
+      "detail": "Total notional 183225 is 1.8x equity (maximum 1:30).",
+      "required": true
+     },
+     {
+      "n": 5,
+      "check": "Stop-loss appropriate",
+      "status": "PASS",
+      "detail": "Stop present on the correct side.",
+      "required": false
+     },
+     {
+      "n": 6,
+      "check": "Maximum expected loss",
+      "status": "PASS",
+      "detail": "Expected loss at the stop incl. costs: 500.00 (no risk-per-trade rule found in the official sources).",
+      "required": true,
+      "max_expected_loss": 500.0
+     },
+     {
+      "n": 7,
+      "check": "Daily drawdown limit",
+      "status": "UNKNOWN",
+      "detail": "Open positions without an effective stop make the combined worst case unbounded.",
+      "required": true
+     },
+     {
+      "n": 8,
+      "check": "Overall drawdown limit",
+      "status": "UNKNOWN",
+      "detail": "Open positions without an effective stop make the combined worst case unbounded.",
+      "required": true
+     },
+     {
+      "n": 9,
+      "check": "Maximum exposure",
+      "status": "WARN",
+      "detail": "Within the exposure limits in the profile (exposure rules not fully verified).",
+      "required": true
+     },
+     {
+      "n": 10,
+      "check": "News restrictions",
+      "status": "BLOCK",
+      "detail": "Inside the restricted news window: Central bank speech.",
+      "required": true
+     },
+     {
+      "n": 11,
+      "check": "Holding-time restrictions",
+      "status": "BLOCK",
+      "detail": "Expected to be open past 'Close before the weekend' (Fri 4 Dec 21:45 UTC+01:00).",
+      "required": true
+     },
+     {
+      "n": 12,
+      "check": "Strategy-specific prohibitions",
+      "status": "PASS",
+      "detail": "No prohibited strategy category applies.",
+      "required": true
+     },
+     {
+      "n": 13,
+      "check": "Quote and trade sessions healthy",
+      "status": "PASS",
+      "detail": "Quotes and trading connected, ticks fresh.",
+      "required": true
+     },
+     {
+      "n": 14,
+      "check": "Current spread acceptable",
+      "status": "PASS",
+      "detail": "Spread 13 points is within 30 points.",
+      "required": false
+     },
+     {
+      "n": 15,
+      "check": "Correlated positions",
+      "status": "WARN",
+      "detail": "1 open position(s) move with this trade (same instrument only (currency overlap was not supplied)): T-1001. Combined loss at all stops incl. this trade: not bounded.",
+      "required": false
+     }
+    ],
+    "counts": {
+     "PASS": 9,
+     "WARN": 2,
+     "BLOCK": 2,
+     "UNKNOWN": 2
+    },
+    "meaning": "At least one check found that this order would break a rule or a loss limit: see the checks marked BLOCK.",
+    "risk_snapshot": {
+     "daily_remaining": 4658.0,
+     "overall_remaining": 10608.0,
+     "confidence": "HIGH"
+    },
+    "actions_taken": "none (read-only; no order was sent)"
+   },
+   {
+    "engine_version": "1.0.0",
+    "as_of": "2026-12-02T20:30:00+00:00",
+    "trade": {
+     "symbol": "XAUUSD",
+     "side": "BUY",
+     "volume_lots": 0.5,
+     "order_type": "MARKET",
+     "entry_price": 3664.5,
+     "stop_loss_price": 3654.5,
+     "stop_kind": "broker",
+     "value_per_price_unit": 50.0,
+     "expected_hold_seconds": 3600,
+     "strategy_categories": [
+      "discretionary"
+     ],
+     "session": "PropAcct",
+     "asset_class": "metals",
+     "notional_account_currency": 183225.0
+    },
+    "verdict": "WARNING — MANUAL REVIEW REQUIRED",
+    "checks": [
+     {
+      "n": 1,
+      "check": "Instrument permitted",
+      "status": "PASS",
+      "detail": "XAUUSD is not on the prohibited list.",
+      "required": true
+     },
+     {
+      "n": 2,
+      "check": "Account allowed to trade now",
+      "status": "PASS",
+      "detail": "Account active, no loss limit breached, the firm states no trading-hours restriction.",
+      "required": true
+     },
+     {
+      "n": 3,
+      "check": "Order size permitted",
+      "status": "PASS",
+      "detail": "0.50 lots is within 5.00 lots per order.",
+      "required": true
+     },
+     {
+      "n": 4,
+      "check": "Leverage / margin sufficient",
+      "status": "PASS",
+      "detail": "Total notional 183225 is 1.8x equity (maximum 1:30).",
+      "required": true
+     },
+     {
+      "n": 5,
+      "check": "Stop-loss appropriate",
+      "status": "PASS",
+      "detail": "Stop present on the correct side.",
+      "required": false
+     },
+     {
+      "n": 6,
+      "check": "Maximum expected loss",
+      "status": "PASS",
+      "detail": "Expected loss at the stop incl. costs: 500.00 (no risk-per-trade rule found in the official sources).",
+      "required": true,
+      "max_expected_loss": 500.0
+     },
+     {
+      "n": 7,
+      "check": "Daily drawdown limit",
+      "status": "PASS",
+      "detail": "Room left after the worst case: 4200.00.",
+      "required": true,
+      "remaining_now": 4950.0,
+      "remaining_after_all_stops_buffer_and_this_trade": 4200.0,
+      "projected_consumed_percent": 11.0
+     },
+     {
+      "n": 8,
+      "check": "Overall drawdown limit",
+      "status": "PASS",
+      "detail": "Room left after the worst case: 9150.00.",
+      "required": true,
+      "remaining_now": 10150.0,
+      "remaining_after_all_stops_buffer_and_this_trade": 9150.0,
+      "projected_consumed_percent": 3.5
+     },
+     {
+      "n": 9,
+      "check": "Maximum exposure",
+      "status": "WARN",
+      "detail": "Within the exposure limits in the profile (exposure rules not fully verified).",
+      "required": true
+     },
+     {
+      "n": 10,
+      "check": "News restrictions",
+      "status": "PASS",
+      "detail": "No restricted window now.",
+      "required": true
+     },
+     {
+      "n": 11,
+      "check": "Holding-time restrictions",
+      "status": "PASS",
+      "detail": "No holding-time rule is hit by this order as described.",
+      "required": true
+     },
+     {
+      "n": 12,
+      "check": "Strategy-specific prohibitions",
+      "status": "PASS",
+      "detail": "No prohibited strategy category applies.",
+      "required": true
+     },
+     {
+      "n": 13,
+      "check": "Quote and trade sessions healthy",
+      "status": "PASS",
+      "detail": "Quotes and trading connected, ticks fresh.",
+      "required": true
+     },
+     {
+      "n": 14,
+      "check": "Current spread acceptable",
+      "status": "PASS",
+      "detail": "Spread 13 points is within 30 points.",
+      "required": false
+     },
+     {
+      "n": 15,
+      "check": "Correlated positions",
+      "status": "PASS",
+      "detail": "No open position in the same instrument (same instrument only (currency overlap was not supplied)).",
+      "required": false
+     }
+    ],
+    "counts": {
+     "PASS": 14,
+     "WARN": 1,
+     "BLOCK": 0,
+     "UNKNOWN": 0
+    },
+    "meaning": "No rule violation was found, but the checks marked WARN or UNKNOWN need your review before you decide.",
+    "risk_snapshot": {
+     "daily_remaining": 4950.0,
+     "overall_remaining": 10150.0,
+     "confidence": "HIGH"
+    },
+    "actions_taken": "none (read-only; no order was sent)"
+   }
+  ]
+ },
+ "progress": {
+  "engine_version": "1.0.0",
+  "as_of": "2026-12-04T20:10:00+00:00",
+  "balance": 100500.0,
+  "equity": 100608.0,
+  "starting_balance": 100000.0,
+  "profit_target": {
+   "rule_state": "VERIFIED",
+   "target_amount": 10000.0,
+   "status": "COMPUTED",
+   "target_balance": 110000.0,
+   "achieved_closed": 500.0,
+   "achieved_including_floating": 608.0,
+   "remaining": 9500.0,
+   "progress_percent": 5.0,
+   "reached_on_closed_balance": false,
+   "open_positions": 2,
+   "note": "Firms normally confirm a target on closed balance with no open positions; the prop firm dashboard decides."
+  },
+  "trading_days": {
+   "rule_state": "VERIFIED",
+   "definition": "day_with_trade_opened",
+   "required": 4,
+   "completed": 4,
+   "days": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-04"
+   ],
+   "status": "COMPUTED",
+   "remaining": 0
+  },
+  "evaluation_deadline": {
+   "status": "NOT_APPLICABLE",
+   "note": "No time limit recorded in the profile."
+  },
+  "statistics": {
+   "trades": 4,
+   "wins": 2,
+   "losses": 2,
+   "breakeven": 0,
+   "win_rate_percent": 50.0,
+   "net_profit": 250.0,
+   "gross_profit": 700.0,
+   "gross_loss": -450.0,
+   "average_win": 350.0,
+   "average_loss": -225.0,
+   "profit_factor": 1.56,
+   "risk_reward_ratio": 1.56,
+   "expectancy_per_trade": 62.5,
+   "largest_win": 500.0,
+   "largest_loss": -300.0,
+   "max_drawdown_closed_balance": 300.0,
+   "max_drawdown_note": "Peak-to-trough on closed balance only. Intraday equity drawdown cannot be rebuilt from closed orders and is NOT the firm's drawdown figure."
+  },
+  "by_strategy": [
+   {
+    "strategy": "s-a",
+    "trades": 2,
+    "wins": 1,
+    "losses": 1,
+    "breakeven": 0,
+    "win_rate_percent": 50.0,
+    "net_profit": 200.0,
+    "gross_profit": 500.0,
+    "gross_loss": -300.0,
+    "average_win": 500.0,
+    "average_loss": -300.0,
+    "profit_factor": 1.67,
+    "risk_reward_ratio": 1.67,
+    "expectancy_per_trade": 100.0,
+    "largest_win": 500.0,
+    "largest_loss": -300.0
+   },
+   {
+    "strategy": "s-b",
+    "trades": 2,
+    "wins": 1,
+    "losses": 1,
+    "breakeven": 0,
+    "win_rate_percent": 50.0,
+    "net_profit": 50.0,
+    "gross_profit": 200.0,
+    "gross_loss": -150.0,
+    "average_win": 200.0,
+    "average_loss": -150.0,
+    "profit_factor": 1.33,
+    "risk_reward_ratio": 1.33,
+    "expectancy_per_trade": 25.0,
+    "largest_win": 200.0,
+    "largest_loss": -150.0
+   }
+  ],
+  "daily_pnl": [
+   {
+    "day": "2026-11-30",
+    "net": 500.0,
+    "trades": 1
+   },
+   {
+    "day": "2026-12-01",
+    "net": -300.0,
+    "trades": 1
+   },
+   {
+    "day": "2026-12-02",
+    "net": 50.0,
+    "trades": 2
+   }
+  ],
+  "weekly_pnl": [
+   {
+    "week": "2026-W49",
+    "net": 250.0,
+    "trades": 4
+   }
+  ],
+  "consistency": [
+   {
+    "id": "c1",
+    "type": "max_best_day_profit_share",
+    "threshold_percent": 40,
+    "rule_state": "VERIFIED",
+    "status": "VIOLATION",
+    "best_day": "2026-11-30",
+    "best_day_profit": 500.0,
+    "best_day_share_percent": 200.0,
+    "total_profit_needed_to_comply": 1250.0
+   }
+  ],
+  "risk_budget": {
+   "status": "COMPUTED",
+   "daily_loss_limit_amount": 5000.0,
+   "average_loss_percent_of_daily_limit": 4.5,
+   "largest_loss_percent_of_daily_limit": 6.0,
+   "worst_day_percent_of_daily_limit": 6.0,
+   "average_losses_that_fit_in_daily_limit": 22,
+   "note": "Descriptive only. It says how the past losses compare with the allowance; it is not a forecast."
+  },
+  "pace_illustration": {
+   "average_net_per_trading_day": 125.0,
+   "trading_days_at_that_average": 76.0,
+   "note": "Arithmetic on past results only: not a prediction and not a guarantee of completion."
+  },
+  "data_gaps": [],
+  "notes": [],
+  "actions_taken": "none (read-only)"
+ },
+ "reports": [
+  {
+   "id": "eod-example",
+   "type": "Daily end-of-day",
+   "title": "Daily end-of-day (example)",
+   "generated_at": "2026-12-04T20:10:00+00:00",
+   "status": "GENERATED",
+   "period": "example",
+   "sections": [
+    {
+     "title": "Compliance",
+     "lines": [
+      "Example line one.",
+      "Example line two."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monthly",
+   "type": "Monthly",
+   "status": "NOT GENERATED",
+   "why": "example"
+  }
+ ],
+ "alerts": {
+  "active": [
+   {
+    "id": "news:n1:2026-12-04T20:11:30+00:00",
+    "category": "CRITICAL",
+    "type": "news_restriction",
+    "title": "Restricted news window is open: Central bank speech",
+    "applicable_rule": "news_trading_rules[n1]",
+    "current_measured_value": "USD High",
+    "maximum_allowed_value": "no open / close from Fri 4 Dec 20:09:30 UTC to Fri 4 Dec 20:13:30 UTC",
+    "remaining_buffer": null,
+    "time_until_deadline_minutes": 3.5,
+    "recommended_action": "Do not open positions in the affected instruments during the window; review open positions if exits are restricted too.",
+    "source_tools": [
+     "get_news"
+    ],
+    "detail": "The restricted window ends in 3.5 min.",
+    "account": "****0001",
+    "prop_firm": "Example Prop Firm",
+    "challenge_type": "Two-step 100k",
+    "phase": "evaluation_1",
+    "raised_at": "2026-12-04T20:10:00+00:00"
+   },
+   {
+    "id": "position:unprotected:T-1002",
+    "category": "HIGH RISK",
+    "type": "missing_protective_stop",
+    "title": "Position T-1002 EURUSD has no effective protective stop",
+    "applicable_rule": null,
+    "current_measured_value": "hidden stop is held inside SharpTrader and is not enforced (strategy Stopped)",
+    "maximum_allowed_value": null,
+    "remaining_buffer": null,
+    "time_until_deadline_minutes": null,
+    "recommended_action": "Decide now: restart the managing strategy, place a stop at the broker, or close the position. Nothing is done automatically.",
+    "source_tools": [
+     "get_orders",
+     "list_strategies"
+    ],
+    "detail": "Floating PnL -42.00.",
+    "account": "****0001",
+    "prop_firm": "Example Prop Firm",
+    "challenge_type": "Two-step 100k",
+    "phase": "evaluation_1",
+    "raised_at": "2026-12-04T20:10:00+00:00"
+   },
+   {
+    "id": "settings:news_trading_rules:phantomdrift-eurusd",
+    "category": "HIGH RISK",
+    "type": "settings_violation",
+    "title": "Setting conflicts with the firm's rule: News trading",
+    "applicable_rule": "news_trading_rules",
+    "current_measured_value": "UseNewsFilter=False, NewsAction=0; News tab window 10 s before / 10 s after; 2 events loaded, 2 enabled",
+    "maximum_allowed_value": "No open / close from 120 s before to 120 s after high impact events",
+    "remaining_buffer": null,
+    "time_until_deadline_minutes": null,
+    "recommended_action": "Set UseNewsFilter=true and NewsAction=1 ('don't trade on news') on this strategy, window at least 120 s / 120 s, and load the calendar. Needs approval; the strategy must be stopped to change it.",
+    "source_tools": [
+     "get_strategy_settings",
+     "get_news"
+    ],
+    "detail": null,
+    "account": "****0001",
+    "prop_firm": "Example Prop Firm",
+    "challenge_type": "Two-step 100k",
+    "phase": "evaluation_1",
+    "raised_at": "2026-12-04T20:10:00+00:00"
+   },
+   {
+    "id": "settings:news_trading_rules:trendpulse-gold",
+    "category": "HIGH RISK",
+    "type": "settings_violation",
+    "title": "Setting conflicts with the firm's rule: News trading",
+    "applicable_rule": "news_trading_rules",
+    "current_measured_value": "UseNewsFilter=True, NewsAction=1; News tab window 10 s before / 10 s after; 2 events loaded, 2 enabled",
+    "maximum_allowed_value": "No open / close from 120 s before to 120 s after high impact events",
+    "remaining_buffer": null,
+    "time_until_deadline_minutes": null,
+    "recommended_action": "Widen the News tab window: window before the event is 10 s, the rule needs 120 s; window after the event is 10 s, the rule needs 120 s. Needs approval (update_news_settings).",
+    "source_tools": [
+     "get_strategy_settings",
+     "get_news"
+    ],
+    "detail": null,
+    "account": "****0001",
+    "prop_firm": "Example Prop Firm",
+    "challenge_type": "Two-step 100k",
+    "phase": "evaluation_1",
+    "raised_at": "2026-12-04T20:10:00+00:00"
+   },
+   {
+    "id": "strategy:stopped_with_positions:phantomdrift-eurusd",
+    "category": "HIGH RISK",
+    "type": "unmanaged_position",
+    "title": "Stopped strategy still holds 1 open position(s)",
+    "applicable_rule": null,
+    "current_measured_value": "phantomdrift-eurusd (PhantomDrift) is Stopped",
+    "maximum_allowed_value": null,
+    "remaining_buffer": null,
+    "time_until_deadline_minutes": null,
+    "recommended_action": "A stopped strategy no longer manages its positions: hidden stops and take-profits are not enforced. Decide whether to restart it or close the position.",
+    "source_tools": [
+     "list_strategies",
+     "get_orders"
+    ],
+    "detail": "SharpTrader: 'Open positions stay open but are no longer managed by the strategy until it starts again.'",
+    "account": "****0001",
+    "prop_firm": "Example Prop Firm",
+    "challenge_type": "Two-step 100k",
+    "phase": "evaluation_1",
+    "raised_at": "2026-12-04T20:10:00+00:00"
+   },
+   {
+    "id": "deadline:weekend_close:2026-12-04T20:45:00+00:00",
+    "category": "WARNING",
+    "type": "weekend_close",
+    "title": "Close before the weekend in 35 min",
+    "applicable_rule": "weekend_holding_allowed",
+    "current_measured_value": "2 position(s) / order(s) affected",
+    "maximum_allowed_value": "closed by Fri 4 Dec 21:45 UTC+01:00",
+    "remaining_buffer": null,
+    "time_until_deadline_minutes": 35.0,
+    "recommended_action": "Close or cancel the affected positions and orders before the deadline (needs your decision; nothing is closed automatically).",
+    "source_tools": [
+     "get_orders",
+     "get_overview"
+    ],
+    "detail": null,
+    "account": "****0001",
+    "prop_firm": "Example Prop Firm",
+    "challenge_type": "Two-step 100k",
+    "phase": "evaluation_1",
+    "raised_at": "2026-12-04T20:10:00+00:00"
+   },
+   {
+    "id": "strategy:errors:phantomdrift-eurusd",
+    "category": "WARNING",
+    "type": "strategy_errors",
+    "title": "Strategy error counter is 2",
+    "applicable_rule": null,
+    "current_measured_value": "phantomdrift-eurusd",
+    "maximum_allowed_value": null,
+    "remaining_buffer": null,
+    "time_until_deadline_minutes": null,
+    "recommended_action": "Read the strategy log for the cause.",
+    "source_tools": [
+     "list_strategies",
+     "get_strategy_log"
+    ],
+    "detail": null,
+    "account": "****0001",
+    "prop_firm": "Example Prop Firm",
+    "challenge_type": "Two-step 100k",
+    "phase": "evaluation_1",
+    "raised_at": "2026-12-04T20:10:00+00:00"
+   },
+   {
+    "id": "profile:unverified",
+    "category": "UNKNOWN",
+    "type": "manual_verification",
+    "title": "6 rule(s) are UNVERIFIED",
+    "applicable_rule": null,
+    "current_measured_value": null,
+    "maximum_allowed_value": null,
+    "remaining_buffer": null,
+    "time_until_deadline_minutes": null,
+    "recommended_action": "Confirm these rules with the firm before trading: maximum_risk_per_trade, maximum_open_positions, minimum_holding_time, copy_trading_rules, inactivity_rule, funded_account_differences.",
+    "source_tools": [],
+    "detail": "The account cannot be called fully compliant while a rule is unverified.",
+    "account": "****0001",
+    "prop_firm": "Example Prop Firm",
+    "challenge_type": "Two-step 100k",
+    "phase": "evaluation_1",
+    "raised_at": "2026-12-04T20:10:00+00:00"
+   }
+  ],
+  "counts": {
+   "CRITICAL": 1,
+   "HIGH RISK": 4,
+   "WARNING": 2,
+   "UNKNOWN": 1
+  },
+  "history": [
+   {
+    "id": "resolved-example",
+    "category": "UNKNOWN",
+    "type": "manual_verification",
+    "title": "Resolved example incident",
+    "applicable_rule": null,
+    "current_measured_value": null,
+    "maximum_allowed_value": null,
+    "remaining_buffer": null,
+    "time_until_deadline_minutes": null,
+    "recommended_action": "Confirm these rules with the firm before trading: maximum_risk_per_trade, maximum_open_positions, minimum_holding_time, copy_trading_rules, inactivity_rule, funded_account_differences.",
+    "source_tools": [],
+    "detail": "The account cannot be called fully compliant while a rule is unverified.",
+    "account": "****0001",
+    "prop_firm": "Example Prop Firm",
+    "challenge_type": "Two-step 100k",
+    "phase": "evaluation_1",
+    "raised_at": "2026-12-04T20:10:00+00:00"
+   }
+  ],
+  "history_note": ""
+ },
+ "automation": {
+  "operational": true,
+  "summary": "Example: tasks registered.",
+  "scheduler": [
+   {
+    "k": "Registered prop-firm tasks",
+    "v": "2"
+   },
+   {
+    "k": "Last run",
+    "v": "example",
+    "d": "example"
+   }
+  ],
+  "tasks": [
+   {
+    "task": "Pre-close position review",
+    "proposed": "60 and 15 minutes before closure",
+    "scheduler": "Two fixed-time tasks",
+    "skill": "prop-firm-session-guardian",
+    "status": "ACTIVE",
+    "blocked_by": ""
+   },
+   {
+    "task": "Drawdown monitoring",
+    "proposed": "Every 1 minute",
+    "scheduler": "Not possible with a chat scheduler",
+    "skill": "prop-firm-risk-guardian",
+    "status": "NOT REGISTERED",
+    "blocked_by": "Needs an independent monitor"
+   }
+  ],
+  "runs": [
+   {
+    "at": "2026-12-04T20:10:00+00:00",
+    "task": "Pre-close position review",
+    "status": "OK",
+    "summary": "example"
+   },
+   {
+    "at": "2026-12-04T19:10:00+00:00",
+    "task": "Pre-close position review",
+    "status": "FAILED",
+    "summary": "SharpTrader not reachable (example)"
+   }
+  ],
+  "independent_monitor": [
+   "example"
+  ],
+  "capabilities": [
+   {
+    "need": "Open positions",
+    "tool": "get_orders",
+    "coverage": "FULL",
+    "note": ""
+   }
+  ],
+  "proposed_tools": [
+   "get_account_info(session)"
+  ]
+ }
+}
